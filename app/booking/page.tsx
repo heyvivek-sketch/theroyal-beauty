@@ -43,7 +43,7 @@ export default function Booking(){
               <div className={'service-card '+(form.serviceIds.includes(s.id)?'selected':'')} onClick={()=>toggle(s.id)}>
                 <span className="service-check">{form.serviceIds.includes(s.id)?<CheckIcon/>:null}</span>
                 <div className="service-copy"><h3>{s.name}</h3><p>{s.description}</p></div>
-                <div className="service-bottom"><strong>₹{s.price.toLocaleString('en-IN')}</strong><span>{s.duration} min</span></div>
+                <div className="service-bottom"><strong>₹{s.price.toLocaleString('en-IN')}</strong><span>{s.duration} min{s.steps ? ` · ${s.steps} steps` : ""}</span></div>
                 <button type="button" className={'service-add-cart '+(items.some(i=>i.id===s.id)?'in-cart':'')} onClick={(e)=>{e.stopPropagation();addServiceToCart(s)}}>
                   <span>{items.some(i=>i.id===s.id)?'✓ Added to cart':'＋ Add to cart'}</span>
                 </button>
