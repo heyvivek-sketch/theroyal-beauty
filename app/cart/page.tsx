@@ -24,7 +24,7 @@ export default function CartPage(){
             <div className="cart-item-copy">
               <div className="meta">At-home beauty service</div>
               <h2>{item.name}</h2>
-              <p className="muted">{item.duration} mins · ₹{item.price.toLocaleString('en-IN')}</p>
+              <p className="muted">{item.duration ? `${item.duration} mins · ` : ''}₹{item.price.toLocaleString('en-IN')}</p>
               <div className="cart-item-actions">
                 <div className="qty">
                   <button type="button" onClick={()=>setQuantity(item.id,item.quantity-1)} aria-label="Decrease quantity">−</button>

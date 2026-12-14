@@ -1,0 +1,883 @@
+{
+  "source": "Original THE ROYAL BEAUTY price list uploaded by user",
+  "categories": [
+    {
+      "name": "Facial",
+      "slug": "facial"
+    },
+    {
+      "name": "Face Wax Brazilian",
+      "slug": "face-wax"
+    },
+    {
+      "name": "Threading",
+      "slug": "threading"
+    },
+    {
+      "name": "Honey Wax",
+      "slug": "honey-wax"
+    },
+    {
+      "name": "Rica Wax",
+      "slug": "rica-wax"
+    },
+    {
+      "name": "Mani-Pedi Combo",
+      "slug": "mani-pedi"
+    },
+    {
+      "name": "Pedicure Only",
+      "slug": "pedicure"
+    },
+    {
+      "name": "Manicure",
+      "slug": "manicure"
+    },
+    {
+      "name": "Raaga",
+      "slug": "raaga"
+    },
+    {
+      "name": "Bleach",
+      "slug": "bleach"
+    },
+    {
+      "name": "Massage",
+      "slug": "massage"
+    },
+    {
+      "name": "Polishing",
+      "slug": "polishing"
+    }
+  ],
+  "services": [
+    {
+      "name": "Korean Facial",
+      "slug": "korean-facial",
+      "price": 795,
+      "duration": 60,
+      "steps": 6,
+      "category": "facial",
+      "image": "/services/korean-facial.svg"
+    },
+    {
+      "name": "Red Wine Facial",
+      "slug": "red-wine-facial",
+      "price": 599,
+      "duration": 60,
+      "steps": null,
+      "category": "facial",
+      "image": "/services/red-wine-facial.svg"
+    },
+    {
+      "name": "Aroma Magic Bridal",
+      "slug": "aroma-magic-bridal",
+      "price": 699,
+      "duration": 60,
+      "steps": 7,
+      "category": "facial",
+      "image": "/services/aroma-magic-bridal.svg"
+    },
+    {
+      "name": "Lotus White Glow Facial",
+      "slug": "lotus-white-glow-facial",
+      "price": 550,
+      "duration": 60,
+      "steps": 4,
+      "category": "facial",
+      "image": "/services/lotus-white-glow-facial.svg"
+    },
+    {
+      "name": "Vedic Line Moroccan Argan Oil Facial",
+      "slug": "vedic-line-moroccan-argan-oil-facial",
+      "price": 699,
+      "duration": 60,
+      "steps": 6,
+      "category": "facial",
+      "image": "/services/vedic-line-moroccan-argan-oil-facial.svg"
+    },
+    {
+      "name": "Sara Gold Facial",
+      "slug": "sara-gold-facial",
+      "price": 835,
+      "duration": 60,
+      "steps": 5,
+      "category": "facial",
+      "image": "/services/sara-gold-facial.svg"
+    },
+    {
+      "name": "Lotus Radiant Pearl Facial",
+      "slug": "lotus-radiant-pearl-facial",
+      "price": 595,
+      "duration": 60,
+      "steps": 4,
+      "category": "facial",
+      "image": "/services/lotus-radiant-pearl-facial.svg"
+    },
+    {
+      "name": "O3+ Anti Aging Facial",
+      "slug": "o3-anti-aging-facial",
+      "price": 1199,
+      "duration": 60,
+      "steps": 4,
+      "category": "facial",
+      "image": "/services/o3-anti-aging-facial.svg"
+    },
+    {
+      "name": "O3+ Shine Glow Facial",
+      "slug": "o3-shine-glow-facial",
+      "price": 1390,
+      "duration": 60,
+      "steps": 7,
+      "category": "facial",
+      "image": "/services/o3-shine-glow-facial.svg"
+    },
+    {
+      "name": "O3+ Whitening & Brightening Facial",
+      "slug": "o3-whitening-brightening-facial",
+      "price": 1290,
+      "duration": 60,
+      "steps": 4,
+      "category": "facial",
+      "image": "/services/o3-whitening-brightening-facial.svg"
+    },
+    {
+      "name": "VLCC Insta Glow",
+      "slug": "vlcc-insta-glow",
+      "price": 499,
+      "duration": 45,
+      "steps": 4,
+      "category": "facial",
+      "image": "/services/vlcc-insta-glow.svg"
+    },
+    {
+      "name": "VLCC Anti Tan Facial",
+      "slug": "vlcc-anti-tan-facial",
+      "price": 499,
+      "duration": 45,
+      "steps": 5,
+      "category": "facial",
+      "image": "/services/vlcc-anti-tan-facial.svg"
+    },
+    {
+      "name": "VLCC Fruit Facial",
+      "slug": "vlcc-fruit-facial",
+      "price": 499,
+      "duration": 45,
+      "steps": 5,
+      "category": "facial",
+      "image": "/services/vlcc-fruit-facial.svg"
+    },
+    {
+      "name": "VLCC Skin Tightening Facial",
+      "slug": "vlcc-skin-tightening-facial",
+      "price": 499,
+      "duration": 45,
+      "steps": 5,
+      "category": "facial",
+      "image": "/services/vlcc-skin-tightening-facial.svg"
+    },
+    {
+      "name": "VLCC Fruit Cleanup",
+      "slug": "vlcc-fruit-cleanup",
+      "price": 345,
+      "duration": 30,
+      "steps": null,
+      "category": "facial",
+      "image": "/services/vlcc-fruit-cleanup.svg"
+    },
+    {
+      "name": "VLCC Anti Tan Cleanup",
+      "slug": "vlcc-anti-tan-cleanup",
+      "price": 350,
+      "duration": 30,
+      "steps": null,
+      "category": "facial",
+      "image": "/services/vlcc-anti-tan-cleanup.svg"
+    },
+    {
+      "name": "Bikini Cleanup Fruit",
+      "slug": "bikini-cleanup-fruit",
+      "price": 799,
+      "duration": 30,
+      "steps": null,
+      "category": "facial",
+      "image": "/services/bikini-cleanup-fruit.svg"
+    },
+    {
+      "name": "Under Arms Cleanup Fruit",
+      "slug": "under-arms-cleanup-fruit",
+      "price": 599,
+      "duration": 30,
+      "steps": null,
+      "category": "facial",
+      "image": "/services/under-arms-cleanup-fruit.svg"
+    },
+    {
+      "name": "Full Face Wax",
+      "slug": "full-face-wax",
+      "price": 200,
+      "duration": null,
+      "steps": null,
+      "category": "face-wax",
+      "image": "/services/full-face-wax.svg"
+    },
+    {
+      "name": "Forehead Wax",
+      "slug": "forehead-wax",
+      "price": 80,
+      "duration": null,
+      "steps": null,
+      "category": "face-wax",
+      "image": "/services/forehead-wax.svg"
+    },
+    {
+      "name": "Side Lock Wax",
+      "slug": "side-lock-wax",
+      "price": 80,
+      "duration": null,
+      "steps": null,
+      "category": "face-wax",
+      "image": "/services/side-lock-wax.svg"
+    },
+    {
+      "name": "Upper Lips Wax",
+      "slug": "upper-lips-wax",
+      "price": 50,
+      "duration": null,
+      "steps": null,
+      "category": "face-wax",
+      "image": "/services/upper-lips-wax.svg"
+    },
+    {
+      "name": "Lower Lips Wax",
+      "slug": "lower-lips-wax",
+      "price": 50,
+      "duration": null,
+      "steps": null,
+      "category": "face-wax",
+      "image": "/services/lower-lips-wax.svg"
+    },
+    {
+      "name": "Chin Wax",
+      "slug": "chin-wax",
+      "price": 50,
+      "duration": null,
+      "steps": null,
+      "category": "face-wax",
+      "image": "/services/chin-wax.svg"
+    },
+    {
+      "name": "Full Face Thread",
+      "slug": "full-face-thread",
+      "price": 150,
+      "duration": null,
+      "steps": null,
+      "category": "threading",
+      "image": "/services/full-face-thread.svg"
+    },
+    {
+      "name": "Eyebrow Thread",
+      "slug": "eyebrow-thread",
+      "price": 30,
+      "duration": null,
+      "steps": null,
+      "category": "threading",
+      "image": "/services/eyebrow-thread.svg"
+    },
+    {
+      "name": "Forehead Thread",
+      "slug": "forehead-thread",
+      "price": 25,
+      "duration": null,
+      "steps": null,
+      "category": "threading",
+      "image": "/services/forehead-thread.svg"
+    },
+    {
+      "name": "Side Lock Thread",
+      "slug": "side-lock-thread",
+      "price": 25,
+      "duration": null,
+      "steps": null,
+      "category": "threading",
+      "image": "/services/side-lock-thread.svg"
+    },
+    {
+      "name": "Upper Lips Thread",
+      "slug": "upper-lips-thread",
+      "price": 25,
+      "duration": null,
+      "steps": null,
+      "category": "threading",
+      "image": "/services/upper-lips-thread.svg"
+    },
+    {
+      "name": "Chin Thread",
+      "slug": "chin-thread",
+      "price": 25,
+      "duration": null,
+      "steps": null,
+      "category": "threading",
+      "image": "/services/chin-thread.svg"
+    },
+    {
+      "name": "Full Arms + Full Legs + Underarms",
+      "slug": "honey-full-arms-full-legs-underarms",
+      "price": 470,
+      "duration": 50,
+      "steps": null,
+      "category": "honey-wax",
+      "image": "/services/honey-full-arms-full-legs-underarms.svg"
+    },
+    {
+      "name": "Full Arms + Half Legs + Underarms",
+      "slug": "honey-full-arms-half-legs-underarms",
+      "price": 425,
+      "duration": 40,
+      "steps": null,
+      "category": "honey-wax",
+      "image": "/services/honey-full-arms-half-legs-underarms.svg"
+    },
+    {
+      "name": "Full Arms Only",
+      "slug": "honey-full-arms",
+      "price": 265,
+      "duration": 15,
+      "steps": null,
+      "category": "honey-wax",
+      "image": "/services/honey-full-arms.svg"
+    },
+    {
+      "name": "Full Arms + Underarms",
+      "slug": "honey-full-arms-underarms",
+      "price": 310,
+      "duration": 15,
+      "steps": null,
+      "category": "honey-wax",
+      "image": "/services/honey-full-arms-underarms.svg"
+    },
+    {
+      "name": "Full Legs Only",
+      "slug": "honey-full-legs",
+      "price": 275,
+      "duration": 15,
+      "steps": null,
+      "category": "honey-wax",
+      "image": "/services/honey-full-legs.svg"
+    },
+    {
+      "name": "Half Legs Only",
+      "slug": "honey-half-legs",
+      "price": 195,
+      "duration": 10,
+      "steps": null,
+      "category": "honey-wax",
+      "image": "/services/honey-half-legs.svg"
+    },
+    {
+      "name": "Under Arms",
+      "slug": "honey-wax-under-arms",
+      "price": 51,
+      "duration": 5,
+      "steps": null,
+      "category": "honey-wax",
+      "image": "/services/honey-wax-under-arms.svg"
+    },
+    {
+      "name": "Full Body",
+      "slug": "honey-wax-full-body",
+      "price": 780,
+      "duration": 90,
+      "steps": null,
+      "category": "honey-wax",
+      "image": "/services/honey-wax-full-body.svg"
+    },
+    {
+      "name": "Full Body + Bikini",
+      "slug": "honey-wax-full-body-plus-bikini",
+      "price": 1130,
+      "duration": 120,
+      "steps": null,
+      "category": "honey-wax",
+      "image": "/services/honey-wax-full-body-plus-bikini.svg"
+    },
+    {
+      "name": "Bikini Wax",
+      "slug": "honey-bikini-wax",
+      "price": 460,
+      "duration": 25,
+      "steps": null,
+      "category": "honey-wax",
+      "image": "/services/honey-bikini-wax.svg"
+    },
+    {
+      "name": "Bikini Butt",
+      "slug": "honey-bikini-butt",
+      "price": 630,
+      "duration": 40,
+      "steps": null,
+      "category": "honey-wax",
+      "image": "/services/honey-bikini-butt.svg"
+    },
+    {
+      "name": "Front + Back",
+      "slug": "honey-front-back",
+      "price": 525,
+      "duration": 30,
+      "steps": null,
+      "category": "honey-wax",
+      "image": "/services/honey-front-back.svg"
+    },
+    {
+      "name": "Full Back",
+      "slug": "honey-wax-full-back",
+      "price": 275,
+      "duration": 15,
+      "steps": null,
+      "category": "honey-wax",
+      "image": "/services/honey-wax-full-back.svg"
+    },
+    {
+      "name": "Full Front",
+      "slug": "honey-wax-full-front",
+      "price": 275,
+      "duration": 15,
+      "steps": null,
+      "category": "honey-wax",
+      "image": "/services/honey-wax-full-front.svg"
+    },
+    {
+      "name": "Full Butt",
+      "slug": "honey-full-butt",
+      "price": 390,
+      "duration": 15,
+      "steps": null,
+      "category": "honey-wax",
+      "image": "/services/honey-full-butt.svg"
+    },
+    {
+      "name": "Full Body + Bikini",
+      "slug": "rica-wax-full-body-plus-bikini",
+      "price": 2080,
+      "duration": 120,
+      "steps": null,
+      "category": "rica-wax",
+      "image": "/services/rica-wax-full-body-plus-bikini.svg"
+    },
+    {
+      "name": "Full Body",
+      "slug": "rica-wax-full-body",
+      "price": 1530,
+      "duration": 90,
+      "steps": null,
+      "category": "rica-wax",
+      "image": "/services/rica-wax-full-body.svg"
+    },
+    {
+      "name": "Full Arms, Full Legs & Underarms",
+      "slug": "full-arms-full-legs-and-underarms",
+      "price": 780,
+      "duration": 50,
+      "steps": null,
+      "category": "rica-wax",
+      "image": "/services/full-arms-full-legs-and-underarms.svg"
+    },
+    {
+      "name": "Full Arms, Half Legs & Underarms",
+      "slug": "full-arms-half-legs-and-underarms",
+      "price": 725,
+      "duration": 40,
+      "steps": null,
+      "category": "rica-wax",
+      "image": "/services/full-arms-half-legs-and-underarms.svg"
+    },
+    {
+      "name": "Full Arms & Underarms",
+      "slug": "full-arms-and-underarms",
+      "price": 395,
+      "duration": 20,
+      "steps": null,
+      "category": "rica-wax",
+      "image": "/services/full-arms-and-underarms.svg"
+    },
+    {
+      "name": "Full Arms",
+      "slug": "full-arms",
+      "price": 365,
+      "duration": 15,
+      "steps": null,
+      "category": "rica-wax",
+      "image": "/services/full-arms.svg"
+    },
+    {
+      "name": "Full Legs",
+      "slug": "full-legs",
+      "price": 420,
+      "duration": 25,
+      "steps": null,
+      "category": "rica-wax",
+      "image": "/services/full-legs.svg"
+    },
+    {
+      "name": "Half Legs",
+      "slug": "half-legs",
+      "price": 285,
+      "duration": 10,
+      "steps": null,
+      "category": "rica-wax",
+      "image": "/services/half-legs.svg"
+    },
+    {
+      "name": "Front & Back",
+      "slug": "front-and-back",
+      "price": 659,
+      "duration": 30,
+      "steps": null,
+      "category": "rica-wax",
+      "image": "/services/front-and-back.svg"
+    },
+    {
+      "name": "Full Back",
+      "slug": "rica-wax-full-back",
+      "price": 349,
+      "duration": 15,
+      "steps": null,
+      "category": "rica-wax",
+      "image": "/services/rica-wax-full-back.svg"
+    },
+    {
+      "name": "Full Front",
+      "slug": "rica-wax-full-front",
+      "price": 349,
+      "duration": 15,
+      "steps": null,
+      "category": "rica-wax",
+      "image": "/services/rica-wax-full-front.svg"
+    },
+    {
+      "name": "Under Arms",
+      "slug": "rica-wax-under-arms",
+      "price": 120,
+      "duration": 10,
+      "steps": null,
+      "category": "rica-wax",
+      "image": "/services/rica-wax-under-arms.svg"
+    },
+    {
+      "name": "Bikini + Butt",
+      "slug": "bikini-plus-butt",
+      "price": 865,
+      "duration": 40,
+      "steps": null,
+      "category": "rica-wax",
+      "image": "/services/bikini-plus-butt.svg"
+    },
+    {
+      "name": "Peel of Bikini",
+      "slug": "peel-of-bikini",
+      "price": 849,
+      "duration": 40,
+      "steps": null,
+      "category": "rica-wax",
+      "image": "/services/peel-of-bikini.svg"
+    },
+    {
+      "name": "O3+ Bubblegum Meni-pedi",
+      "slug": "o3-plus-bubblegum-mani-pedi",
+      "price": 995,
+      "duration": 100,
+      "steps": null,
+      "category": "mani-pedi",
+      "image": "/services/o3-plus-bubblegum-mani-pedi.svg"
+    },
+    {
+      "name": "Aroma Magic Brightening Meni-pedi",
+      "slug": "aroma-magic-brightening-mani-pedi",
+      "price": 789,
+      "duration": 60,
+      "steps": null,
+      "category": "mani-pedi",
+      "image": "/services/aroma-magic-brightening-mani-pedi.svg"
+    },
+    {
+      "name": "Classic Meni-pedi",
+      "slug": "classic-mani-pedi",
+      "price": 535,
+      "duration": 45,
+      "steps": null,
+      "category": "mani-pedi",
+      "image": "/services/classic-mani-pedi.svg"
+    },
+    {
+      "name": "O3+ Bubblegum pedicure",
+      "slug": "o3-plus-bubblegum-pedicure",
+      "price": 595,
+      "duration": 40,
+      "steps": null,
+      "category": "pedicure",
+      "image": "/services/o3-plus-bubblegum-pedicure.svg"
+    },
+    {
+      "name": "Aroma Magic Brightening pedicure",
+      "slug": "aroma-magic-brightening-pedicure",
+      "price": 499,
+      "duration": 30,
+      "steps": null,
+      "category": "pedicure",
+      "image": "/services/aroma-magic-brightening-pedicure.svg"
+    },
+    {
+      "name": "Classic pedicure",
+      "slug": "classic-pedicure",
+      "price": 295,
+      "duration": 25,
+      "steps": null,
+      "category": "pedicure",
+      "image": "/services/classic-pedicure.svg"
+    },
+    {
+      "name": "O3+ Bubblegum Manicure",
+      "slug": "o3-plus-bubblegum-manicure",
+      "price": 445,
+      "duration": 35,
+      "steps": null,
+      "category": "manicure",
+      "image": "/services/o3-plus-bubblegum-manicure.svg"
+    },
+    {
+      "name": "Aroma Magic Brightening Manicure",
+      "slug": "aroma-magic-brightening-manicure",
+      "price": 399,
+      "duration": 30,
+      "steps": null,
+      "category": "manicure",
+      "image": "/services/aroma-magic-brightening-manicure.svg"
+    },
+    {
+      "name": "Classic Manicure",
+      "slug": "classic-manicure",
+      "price": 345,
+      "duration": 25,
+      "steps": null,
+      "category": "manicure",
+      "image": "/services/classic-manicure.svg"
+    },
+    {
+      "name": "Full Body + Face & Neck Raaga",
+      "slug": "full-body-plus-face-and-neck-raaga",
+      "price": 779,
+      "duration": 60,
+      "steps": null,
+      "category": "raaga",
+      "image": "/services/full-body-plus-face-and-neck-raaga.svg"
+    },
+    {
+      "name": "Full Body Raaga",
+      "slug": "full-body-raaga",
+      "price": 615,
+      "duration": 50,
+      "steps": null,
+      "category": "raaga",
+      "image": "/services/full-body-raaga.svg"
+    },
+    {
+      "name": "Full Arms Raaga + Underarms",
+      "slug": "full-arms-raaga-plus-underarms",
+      "price": 234,
+      "duration": 25,
+      "steps": null,
+      "category": "raaga",
+      "image": "/services/full-arms-raaga-plus-underarms.svg"
+    },
+    {
+      "name": "Full Legs Raaga",
+      "slug": "full-legs-raaga",
+      "price": 314,
+      "duration": 40,
+      "steps": null,
+      "category": "raaga",
+      "image": "/services/full-legs-raaga.svg"
+    },
+    {
+      "name": "Face + Neck Raaga",
+      "slug": "face-plus-neck-raaga",
+      "price": 239,
+      "duration": 25,
+      "steps": null,
+      "category": "raaga",
+      "image": "/services/face-plus-neck-raaga.svg"
+    },
+    {
+      "name": "Full Back Raaga",
+      "slug": "full-back-raaga",
+      "price": 220,
+      "duration": 25,
+      "steps": null,
+      "category": "raaga",
+      "image": "/services/full-back-raaga.svg"
+    },
+    {
+      "name": "Bikini Raaga",
+      "slug": "bikini-raaga",
+      "price": 349,
+      "duration": 20,
+      "steps": null,
+      "category": "raaga",
+      "image": "/services/bikini-raaga.svg"
+    },
+    {
+      "name": "Underarms Raaga",
+      "slug": "underarms-raaga",
+      "price": 245,
+      "duration": 25,
+      "steps": null,
+      "category": "raaga",
+      "image": "/services/underarms-raaga.svg"
+    },
+    {
+      "name": "Full Body + Face Neck Glow",
+      "slug": "full-body-plus-face-neck-glow",
+      "price": 785,
+      "duration": 60,
+      "steps": null,
+      "category": "bleach",
+      "image": "/services/full-body-plus-face-neck-glow.svg"
+    },
+    {
+      "name": "Full Body Glow",
+      "slug": "full-body-glow",
+      "price": 675,
+      "duration": 50,
+      "steps": null,
+      "category": "bleach",
+      "image": "/services/full-body-glow.svg"
+    },
+    {
+      "name": "Face Neck Glow",
+      "slug": "face-neck-glow",
+      "price": 220,
+      "duration": 20,
+      "steps": null,
+      "category": "bleach",
+      "image": "/services/face-neck-glow.svg"
+    },
+    {
+      "name": "Full Arms Underarms Glow",
+      "slug": "full-arms-underarms-glow",
+      "price": 349,
+      "duration": 30,
+      "steps": null,
+      "category": "bleach",
+      "image": "/services/full-arms-underarms-glow.svg"
+    },
+    {
+      "name": "Full Legs Glow",
+      "slug": "full-legs-glow",
+      "price": 389,
+      "duration": 30,
+      "steps": null,
+      "category": "bleach",
+      "image": "/services/full-legs-glow.svg"
+    },
+    {
+      "name": "Full Back Glow",
+      "slug": "full-back-glow",
+      "price": 289,
+      "duration": 25,
+      "steps": null,
+      "category": "bleach",
+      "image": "/services/full-back-glow.svg"
+    },
+    {
+      "name": "Bikini Glow",
+      "slug": "bikini-glow",
+      "price": 399,
+      "duration": 25,
+      "steps": null,
+      "category": "bleach",
+      "image": "/services/bikini-glow.svg"
+    },
+    {
+      "name": "Underarms Glow",
+      "slug": "underarms-glow",
+      "price": 299,
+      "duration": 25,
+      "steps": null,
+      "category": "bleach",
+      "image": "/services/underarms-glow.svg"
+    },
+    {
+      "name": "Full Body Massage",
+      "slug": "full-body-massage",
+      "price": 749,
+      "duration": 45,
+      "steps": null,
+      "category": "massage",
+      "image": "/services/full-body-massage.svg"
+    },
+    {
+      "name": "Head Massage",
+      "slug": "head-massage",
+      "price": 199,
+      "duration": 20,
+      "steps": null,
+      "category": "massage",
+      "image": "/services/head-massage.svg"
+    },
+    {
+      "name": "Head Shoulder Massage",
+      "slug": "head-shoulder-massage",
+      "price": 349,
+      "duration": 30,
+      "steps": null,
+      "category": "massage",
+      "image": "/services/head-shoulder-massage.svg"
+    },
+    {
+      "name": "Back Massage",
+      "slug": "back-massage",
+      "price": 399,
+      "duration": 30,
+      "steps": null,
+      "category": "massage",
+      "image": "/services/back-massage.svg"
+    },
+    {
+      "name": "Foot Massage",
+      "slug": "foot-massage",
+      "price": 349,
+      "duration": 30,
+      "steps": null,
+      "category": "massage",
+      "image": "/services/foot-massage.svg"
+    },
+    {
+      "name": "Bikini Massage",
+      "slug": "bikini-massage",
+      "price": 499,
+      "duration": 20,
+      "steps": null,
+      "category": "massage",
+      "image": "/services/bikini-massage.svg"
+    },
+    {
+      "name": "Full Body Polishing",
+      "slug": "full-body-polishing",
+      "price": 1079,
+      "duration": 60,
+      "steps": null,
+      "category": "polishing",
+      "image": "/services/full-body-polishing.svg"
+    },
+    {
+      "name": "Full Body Scrub with Pack",
+      "slug": "full-body-scrub-with-pack",
+      "price": 530,
+      "duration": 30,
+      "steps": null,
+      "category": "polishing",
+      "image": "/services/full-body-scrub-with-pack.svg"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="620" height="420" viewBox="0 0 620 420">
+<defs><radialGradient id="g" cx="78%" cy="18%" r="85%"><stop offset="0" stop-color="#e3ad55" stop-opacity=".28"/><stop offset="1" stop-color="#24180d"/></radialGradient><linearGradient id="l" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#e3ad55" stop-opacity=".8"/><stop offset="1" stop-color="#e3ad55" stop-opacity=".12"/></linearGradient></defs>
+<rect width="620" height="420" rx="28" fill="url(#g)"/>
+<circle cx="338" cy="175" r="116" fill="none" stroke="#e3ad55" stroke-opacity=".28" stroke-width="1.5"/>
+<circle cx="338" cy="175" r="91" fill="none" stroke="#e3ad55" stroke-opacity=".18" stroke-width="1"/>
+<path d="M208 305 Q338 210 468 305" fill="none" stroke="url(#l)" stroke-width="2"/>
+<path d="M233 318 Q338 255 443 318" fill="none" stroke="#e3ad55" stroke-opacity=".25"/>
+<text x="338" y="203" text-anchor="middle" font-size="82" fill="#e3ad55" font-family="Georgia,serif">✧</text>
+<text x="48" y="58" font-size="15" letter-spacing="4" fill="#e3ad55" font-family="Arial,sans-serif">HONEY WAX</text>
+<path d="M48 342 H572" stroke="#e3ad55" stroke-opacity=".45"/>
+<text x="48" y="382" font-size="21" fill="#fff7e9" font-family="Georgia,serif">Bikini Wax</text>
+<text x="572" y="382" text-anchor="end" font-size="12" letter-spacing="2" fill="#e3ad55" font-family="Arial,sans-serif">THE ROYAL BEAUTY</text>
+</svg>

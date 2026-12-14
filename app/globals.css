@@ -1436,3 +1436,35 @@ body{background:#fbf8f1;color:var(--ink)}
 .service-menu-group .cards{margin-top:0;gap:14px}
 .service-menu-group .service-list-card{background:#fcfaf5;border:1px solid rgba(216,189,134,.42);box-shadow:0 7px 20px rgba(0,0,0,.12)}
 @media(max-width:640px){.service-menu-group{padding:14px;margin-top:22px;border-radius:15px}.service-menu-heading h2{font-size:21px}.service-menu-group .cards{grid-template-columns:1fr}}
+
+
+/* Source-catalog grouping and per-service artwork on booking */
+.booking-service-group{margin:0 0 26px;padding:18px;border:1px solid rgba(194,157,94,.38);border-radius:18px;background:linear-gradient(145deg,#17130f,#090909)}
+.booking-service-group:last-child{margin-bottom:0}
+.booking-service-group-heading{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:0 2px 13px;margin-bottom:14px;border-bottom:1px solid rgba(215,184,123,.32)}
+.booking-service-group-heading span{font-size:9px;letter-spacing:2px;font-weight:800;color:#c9a66b}
+.booking-service-group-heading h3{font-family:Georgia,serif;font-size:22px;font-weight:500;color:#e7c98d;margin:3px 0 0}
+.booking-service-group-heading small{font-size:11px;color:#c8b38c;white-space:nowrap}
+.booking-service-group .service-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.booking-service-group .service-card{height:100%;padding:14px;border-color:#eadfcf;border-radius:15px;background:#fcfaf5;min-height:0}
+.booking-service-group .service-card.selected{border-color:#c28c43;background:#fff9ec;box-shadow:0 0 0 2px rgba(194,140,67,.14)}
+.booking-service-group .service-copy{padding-right:30px}
+.booking-service-group .service-copy h3{font-size:15px;line-height:1.35}
+.booking-service-group .service-bottom{padding-top:13px;gap:8px}
+.booking-service-group .service-bottom strong{font-size:21px}
+.booking-service-group .service-bottom span{font-size:10px;white-space:normal;text-align:right}
+.booking-service-image{height:112px;margin:-2px -2px 12px;border-radius:11px;overflow:hidden;background:#1b1712}
+.booking-service-image img{display:block;width:100%;height:100%;object-fit:cover}
+.booking-service-group .service-add-cart{min-height:40px;margin-top:10px}
+@media(max-width:900px){.booking-service-group .service-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){
+ .booking-page{padding:24px 12px 90px}
+ .booking-hero{padding:28px 22px;border-radius:22px}
+ .booking-hero-badge{width:76px;height:76px}
+ .booking-section{padding:18px 14px;border-radius:18px}
+ .booking-service-group{padding:12px;margin-bottom:18px}
+ .booking-service-group .service-grid{grid-template-columns:1fr}
+ .booking-service-image{height:150px}
+ .booking-service-group .service-card{padding:13px}
+ .booking-service-group .service-bottom{align-items:center}
+}

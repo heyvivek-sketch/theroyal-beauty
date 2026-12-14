@@ -38,3 +38,19 @@ Demo staff: `9999999999` / `ChangeMe123!` — change immediately in production.
 Create booking -> customer login -> create Razorpay order -> client checkout -> verify signature -> webhook confirmation.
 
 Do not put Razorpay secret, database password, OTP token or auth secret in client-side code.
+
+
+## THE ROYAL BEAUTY source price-list catalog
+
+The canonical source transcription is `prisma/royal-beauty-catalog.json` and contains 92 services in 12 categories. Each service has its own local SVG artwork under `public/services/`. The source does not list durations for the 6 face-wax services or 6 threading services; these remain `null` and are displayed as “Duration not listed”.
+
+Before applying the catalog to an existing database:
+
+1. Back up the database.
+2. Configure `DATABASE_URL` and `DIRECT_URL` in the local `.env`.
+3. Run `npm run catalog:validate`.
+4. Apply the additive/idempotent schema migration with `npm run db:migrate:deploy`.
+5. Sync the source catalog with `npm run db:catalog:sync`.
+6. Run `npm run typecheck` and `npm run build`.
+
+The catalog sync uses upserts by stable category/service slugs. It soft-disables obsolete demo services and categories instead of deleting them. Existing bookings, customers, booking items and historical service records are not deleted. Existing admin accounts are not overwritten by the catalog sync.

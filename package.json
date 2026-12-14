@@ -11,7 +11,10 @@
     "db:migrate": "prisma migrate dev",
     "db:seed": "tsx prisma/seed.ts",
     "typecheck": "tsc --noEmit",
-    "db:sync-facial-steps": "tsx scripts/sync-facial-steps.ts"
+    "db:sync-facial-steps": "tsx scripts/sync-facial-steps.ts",
+    "catalog:validate": "node scripts/validate-royal-beauty-catalog.mjs",
+    "db:migrate:deploy": "prisma migrate deploy",
+    "db:catalog:sync": "tsx prisma/seed.ts"
   },
   "dependencies": {
     "@prisma/client": "^6.19.0",

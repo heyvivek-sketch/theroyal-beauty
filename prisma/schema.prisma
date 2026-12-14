@@ -36,7 +36,7 @@ model Service {
   slug         String         @unique
   description  String         @default("")
   price        Int
-  duration     Int
+  duration     Int?
   steps        Int?
   image        String?
   active       Boolean        @default(true)

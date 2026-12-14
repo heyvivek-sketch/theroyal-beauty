@@ -14,6 +14,16 @@ export default function Booking(){
   const [services,setServices]=useState<any[]>([]),[slots,setSlots]=useState<any[]>([]),[form,setForm]=useState<any>({serviceIds:[],date:'',slotId:'',name:'',phone:'',email:'',password:'',address:'',city:'Delhi',pincode:'',notes:'',coupon:''}),[coupon,setCoupon]=useState<any>(null),[msg,setMsg]=useState(''),[submitting,setSubmitting]=useState(false),[rememberDetails,setRememberDetails]=useState(true);
   useEffect(()=>{fetch('/api/services').then(r=>r.json()).then(setServices);const d=new Date(Date.now()+86400000).toISOString().slice(0,10);try{const saved=JSON.parse(localStorage.getItem('trb_booking_profile')||'null');const ids=(new URLSearchParams(window.location.search).get('serviceIds')||'').split(',').filter(Boolean).map(Number).filter(Boolean);const single=Number(new URLSearchParams(window.location.search).get('service')||0);setForm((x:any)=>({...x,date:d,...(saved||{}),serviceIds:ids.length?ids:(single?[single]:x.serviceIds)}));}catch{setForm((x:any)=>({...x,date:d}))}},[]);
   useEffect(()=>{if(form.date)fetch('/api/slots?date='+form.date).then(r=>r.json()).then(setSlots)},[form.date]);
+  const groupedServices=useMemo(()=>{
+    const groups = new Map<string, { category: any; items: any[] }>();
+    for (const service of services) {
+      const category = service.category || { name: "Services", slug: "services" };
+      const key = category.slug || category.name;
+      if (!groups.has(key)) groups.set(key, { category, items: [] });
+      groups.get(key)!.items.push(service);
+    }
+    return Array.from(groups.values());
+  },[services]);
   const selected=useMemo(()=>services.filter(s=>form.serviceIds.includes(s.id)),[services,form.serviceIds]);
   const subtotal=selected.reduce((n,s)=>n+s.price,0),total=coupon?.total??subtotal;
   function toggle(id:number){setForm((x:any)=>({...x,serviceIds:x.serviceIds.includes(id)?x.serviceIds.filter((v:number)=>v!==id):[...x.serviceIds,id]}));setCoupon(null)}
@@ -38,17 +48,26 @@ export default function Booking(){
       <form className="booking-form" onSubmit={submit}>
         <section className="booking-section">
           <div className="booking-section-head"><div className="step">01</div><div><h2>Choose your services</h2><p>Select one or more services for your appointment.</p></div></div>
-          <div className="service-grid">
-            {services.map(s=><div className="service-card-wrap" key={s.id}>
-              <div className={'service-card '+(form.serviceIds.includes(s.id)?'selected':'')} onClick={()=>toggle(s.id)}>
-                <span className="service-check">{form.serviceIds.includes(s.id)?<CheckIcon/>:null}</span>
-                <div className="service-copy"><h3>{s.name}</h3><p>{s.description}</p></div>
-                <div className="service-bottom"><strong>₹{s.price.toLocaleString('en-IN')}</strong><span>{s.duration} min{s.steps ? ` · ${s.steps} steps` : ""}</span></div>
-                <button type="button" className={'service-add-cart '+(items.some(i=>i.id===s.id)?'in-cart':'')} onClick={(e)=>{e.stopPropagation();addServiceToCart(s)}}>
-                  <span>{items.some(i=>i.id===s.id)?'✓ Added to cart':'＋ Add to cart'}</span>
-                </button>
+          <div className="booking-catalog">
+            {groupedServices.map(group=><section className="booking-service-group" key={group.category.slug || group.category.name}>
+              <div className="booking-service-group-heading">
+                <div><span>THE ROYAL BEAUTY</span><h3>{group.category.name}</h3></div>
+                <small>{group.items.length} services</small>
               </div>
-            </div>)}
+              <div className="service-grid">
+                {group.items.map(s=><div className="service-card-wrap" key={s.id}>
+                  <div className={'service-card '+(form.serviceIds.includes(s.id)?'selected':'')} onClick={()=>toggle(s.id)}>
+                    <span className="service-check">{form.serviceIds.includes(s.id)?<CheckIcon/>:null}</span>
+                    {s.image&&<div className="booking-service-image"><img src={s.image} alt="" loading="lazy"/></div>}
+                    <div className="service-copy"><h3>{s.name}</h3>{s.description&&<p>{s.description}</p>}</div>
+                    <div className="service-bottom"><strong>₹{s.price.toLocaleString('en-IN')}</strong><span>{s.duration ? `${s.duration} min` : 'Duration not listed'}{s.steps ? ` · ${s.steps} steps` : ""}</span></div>
+                    <button type="button" className={'service-add-cart '+(items.some(i=>i.id===s.id)?'in-cart':'')} onClick={(e)=>{e.stopPropagation();addServiceToCart(s)}}>
+                      <span>{items.some(i=>i.id===s.id)?'✓ Added to cart':'＋ Add to cart'}</span>
+                    </button>
+                  </div>
+                </div>)}
+              </div>
+            </section>)}
           </div>
           {!services.length&&<div className="booking-empty">Loading services…</div>}
         </section>

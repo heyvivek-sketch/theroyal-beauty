@@ -92,7 +92,7 @@ function Services(){
   <label>Service name<input className="input" required placeholder="Glow Facial" value={f.name} onChange={e=>setF({...f,name:e.target.value})}/></label>
   <label>Slug<input className="input" required placeholder="glow-facial" value={f.slug} onChange={e=>setF({...f,slug:e.target.value})}/></label>
   <label>Price<input className="input" required type="number" min="0" value={f.price} onChange={e=>setF({...f,price:e.target.value})}/></label>
-  <label>Duration (minutes)<input className="input" required type="number" min="1" value={f.duration} onChange={e=>setF({...f,duration:e.target.value})}/></label>
+  <label>Duration (minutes) <span className="optional">(leave blank if not listed)</span><input className="input" type="number" min="1" value={f.duration} onChange={e=>setF({...f,duration:e.target.value})}/></label>
   <label>Facial steps <span className="optional">(optional)</span><input className="input" type="number" min="1" value={f.steps} onChange={e=>setF({...f,steps:e.target.value})}/></label>
   <label>Category<select className="input" required value={f.categoryId} onChange={e=>setF({...f,categoryId:e.target.value})}><option value="">Select category</option>{cats.map(c=><option key={c.id} value={c.id}>{c.name}</option>)}</select></label>
   <label>Image URL <span className="optional">(paste image URL)</span><input className="input" placeholder="https://..." value={f.image} onChange={e=>setF({...f,image:e.target.value})}/></label>
@@ -102,7 +102,7 @@ function Services(){
  </form></div>
  <div className="admin-list">{items.map(s=><div className="entity-row" key={s.id}>
   <div className="service-admin-thumb">{s.image?<img src={s.image} alt="" />:<span>✦</span>}</div>
-  <div className="entity-main"><b>{s.name}</b><span>{s.category?.name||'Service'} · {s.duration} min · {money(s.price)} · /{s.slug}</span></div>
+  <div className="entity-main"><b>{s.name}</b><span>{s.category?.name||'Service'} · {s.duration ? `${s.duration} min` : 'Duration not listed'} · {money(s.price)} · /{s.slug}</span></div>
   <span className={'status-pill '+(s.active?'success':'muted-pill')}>{s.active?'Active':'Disabled'}</span>
   <Toggle active={s.active} onClick={async()=>{await patch('/api/admin/services',{id:s.id,active:!s.active});load()}}/>
   <button className="text-btn" onClick={()=>setEditing({...s})}>Edit</button>
@@ -113,7 +113,7 @@ function Services(){
    <label>Service name<input className="input" required value={editing.name||''} onChange={e=>setEditing({...editing,name:e.target.value})}/></label>
    <label>Slug<input className="input" required value={editing.slug||''} onChange={e=>setEditing({...editing,slug:e.target.value})}/></label>
    <label>Price<input className="input" required type="number" min="0" value={editing.price??''} onChange={e=>setEditing({...editing,price:e.target.value})}/></label>
-   <label>Duration (minutes)<input className="input" required type="number" min="1" value={editing.duration??''} onChange={e=>setEditing({...editing,duration:e.target.value})}/></label>
+   <label>Duration (minutes) <span className="optional">(leave blank if not listed)</span><input className="input" type="number" min="1" value={editing.duration??''} onChange={e=>setEditing({...editing,duration:e.target.value})}/></label>
    <label>Facial steps <span className="optional">(optional)</span><input className="input" type="number" min="1" value={editing.steps??''} onChange={e=>setEditing({...editing,steps:e.target.value})}/></label>
    <label>Category<select className="input" required value={editing.categoryId??''} onChange={e=>setEditing({...editing,categoryId:e.target.value})}><option value="">Select category</option>{cats.map(c=><option key={c.id} value={c.id}>{c.name}</option>)}</select></label>
    <label>Image URL<input className="input" value={editing.image||''} placeholder="https://..." onChange={e=>setEditing({...editing,image:e.target.value})}/></label>

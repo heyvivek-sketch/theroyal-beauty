@@ -3,27 +3,10 @@ import { db } from '@/lib/db';
 import BeautyHeroSlider from '@/components/BeautyHeroSlider';
 import AddToCartButton from '@/components/AddToCartButton';
 
-const categoryImages: Record<string,string> = {
-  'beauty-package':'https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=1200&q=88',
-  'facial':'https://images.unsplash.com/photo-1552693673-1bf958298935?auto=format&fit=crop&w=1200&q=88',
-  'wedding':'https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1200&q=88',
-  'waxing':'https://images.unsplash.com/photo-1515377905703-c4788e51af15?auto=format&fit=crop&w=1200&q=88',
-  'massage':'https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=1200&q=88',
-  'mani-pedi':'https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=1200&q=88'
-};
 const fallbackHero='https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?auto=format&fit=crop&w=1800&q=90';
-const defaultCategories = [
-  ['Beauty Package','beauty-package','/services?category=beauty-package'],
-  ['Facial','facial','/services?category=facial'],
-  ['Wedding','wedding','/services?category=wedding'],
-  ['Waxing','waxing','/services?category=waxing'],
-  ['Massage','massage','/services?category=massage'],
-  ['Mani+pedi','mani-pedi','/services?category=mani-pedi']
-];
-
 export default async function Home(){
   const [cats,services,settingRows,banner]=await Promise.all([
-    db.category.findMany({where:{active:true},take:12,orderBy:{sortOrder:'asc'}}),
+    db.category.findMany({where:{active:true},take:12,orderBy:{sortOrder:'asc'},include:{services:{where:{active:true},take:1,orderBy:{sortOrder:'asc'},select:{image:true}}}}),
     db.service.findMany({where:{active:true},take:6,orderBy:{sortOrder:'asc'},include:{category:true}}),
     db.siteSetting.findMany(),
     db.banner.findMany({where:{active:true},orderBy:{sortOrder:'asc'}})
@@ -43,7 +26,7 @@ export default async function Home(){
   })) : [];
   const phone=settings.phone||settings.business_phone||'+91 77038 29192';
   const promo=settings.promo_text||'₹100 OFF on Any Beauty Service | Code: BEAUTY100 | Minimum Service Value: ₹1,299';
-  const categories = cats.length ? cats.slice(0,6).map(c=>({name:c.name,slug:c.slug,image:c.image||categoryImages[c.slug]||fallbackHero,href:'/services?category='+c.slug})) : defaultCategories.map(([name,slug,href])=>({name,slug,image:categoryImages[slug]||fallbackHero,href}));
+  const categories = cats.map(c=>({name:c.name,slug:c.slug,image:c.services[0]?.image||fallbackHero,href:'/services?category='+c.slug}));
 
   return (
     <main className="beauty-home">
@@ -94,7 +77,7 @@ export default async function Home(){
         <div className="container">
           <div className="beauty-section-heading"><div className="beauty-script-kicker">Popular picks</div><h2>Our Popular Services</h2></div>
           <div className="beauty-service-grid">
-            {services.map(s=>{const image=s.image||categoryImages[s.category?.slug||'']||fallbackHero;return <article className="beauty-service-card" key={s.id}><Link href={'/services/'+s.slug}><img src={image} alt={s.name}/><div className="beauty-service-body"><h3>{s.name}</h3><p>{s.description||'Professional beauty service at your doorstep.'}</p><div><b>₹{s.price.toLocaleString('en-IN')}</b><span>{s.duration} mins</span></div></div></Link><AddToCartButton service={{id:s.id,name:s.name,price:s.price,duration:s.duration,image}}/></article>})}
+            {services.map(s=>{const image=s.image||fallbackHero;return <article className="beauty-service-card" key={s.id}><Link href={'/services/'+s.slug}><img src={image} alt={s.name}/><div className="beauty-service-body"><h3>{s.name}</h3><p>{s.description||'Professional beauty service at your doorstep.'}</p><div><b>₹{s.price.toLocaleString('en-IN')}</b><span>{s.duration ? `${s.duration} mins` : 'Duration not listed'}</span></div></div></Link><AddToCartButton service={{id:s.id,name:s.name,price:s.price,duration:s.duration,image}}/></article>})}
           </div>
           <div className="beauty-center"><Link href="/services" className="beauty-view-all">VIEW ALL SERVICES <span>→</span></Link></div>
         </div>

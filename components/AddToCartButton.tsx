@@ -3,7 +3,7 @@
 import {useState} from 'react';
 import {useCart} from './CartProvider';
 
-export default function AddToCartButton({service}:{service:{id:number;name:string;price:number;duration:number;image?:string}}){
+export default function AddToCartButton({service}:{service:{id:number;name:string;price:number;duration:number|null;image?:string}}){
   const {add}=useCart();
   const [added,setAdded]=useState(false);
 
