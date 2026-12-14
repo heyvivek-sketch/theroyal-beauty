@@ -1425,3 +1425,14 @@ body{background:#fbf8f1;color:var(--ink)}
     font-size:11px !important;
   }
 }
+
+
+/* Royal Beauty grouped service price menu */
+.service-menu-group{margin-top:34px;padding:22px;border:1px solid #d8bd86;border-radius:20px;background:linear-gradient(145deg,#17130f,#090909 65%);box-shadow:0 14px 34px rgba(27,18,10,.09)}
+.service-menu-heading{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:18px;padding-bottom:14px;border-bottom:1px solid rgba(215,184,123,.38)}
+.service-menu-heading .eyebrow{color:#c9a66b;letter-spacing:2px;font-size:10px}
+.service-menu-heading h2{margin:4px 0 0;color:#e7c98d;font-family:Georgia,serif;font-size:25px;font-weight:500}
+.service-menu-heading>span{color:#c8b38c;font-size:12px;white-space:nowrap}
+.service-menu-group .cards{margin-top:0;gap:14px}
+.service-menu-group .service-list-card{background:#fcfaf5;border:1px solid rgba(216,189,134,.42);box-shadow:0 7px 20px rgba(0,0,0,.12)}
+@media(max-width:640px){.service-menu-group{padding:14px;margin-top:22px;border-radius:15px}.service-menu-heading h2{font-size:21px}.service-menu-group .cards{grid-template-columns:1fr}}
