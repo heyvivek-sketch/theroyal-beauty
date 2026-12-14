@@ -24,6 +24,7 @@ export async function POST(req: Request) {
       description: String(d.description || ""),
       price: Number(d.price),
       duration: Number(d.duration),
+      steps: d.steps === "" || d.steps == null ? null : Number(d.steps),
       categoryId: Number(d.categoryId),
       image: d.image || null,
       sortOrder: Number(d.sortOrder || 0),
@@ -40,6 +41,7 @@ export async function PATCH(req: Request) {
   if ("slug" in d) data.slug = String(d.slug).trim().toLowerCase();
   if ("price" in d) data.price = Number(d.price);
   if ("duration" in d) data.duration = Number(d.duration);
+  if ("steps" in d) data.steps = d.steps === "" || d.steps == null ? null : Number(d.steps);
   if ("description" in d) data.description = String(d.description || "");
   if ("categoryId" in d) data.categoryId = Number(d.categoryId);
   if ("image" in d) data.image = d.image || null;
