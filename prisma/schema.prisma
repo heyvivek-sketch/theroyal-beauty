@@ -37,6 +37,7 @@ model Service {
   description  String         @default("")
   price        Int
   duration     Int
+  steps        Int?
   image        String?
   active       Boolean        @default(true)
   sortOrder    Int            @default(0)
