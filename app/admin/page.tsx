@@ -82,17 +82,18 @@ function Customers(){const [items,setItems]=useState<any[]>([]);async function l
  {!items.length?<Empty text="No customers yet."/>:<div className="admin-list">{items.map(c=><div className="entity-row" key={c.id}><div className="entity-avatar">{(c.name||c.phone||'?').slice(0,1).toUpperCase()}</div><div className="entity-main"><b>{c.name||'Unnamed customer'}</b><span>{c.phone}{c.email?' · '+c.email:''}</span></div><div className="customer-stats"><b>{c._count?.bookings||0}</b><span>bookings</span></div><button className="text-btn" onClick={async()=>{const name=prompt('Customer name',c.name||'');if(name===null)return;const email=prompt('Email',c.email||'');await patch('/api/admin/customers',{id:c.id,name,email});load()}}>Edit</button></div>)}</div>}</>}
 
 function Services(){
- const [items,setItems]=useState<any[]>([]),[cats,setCats]=useState<any[]>([]),[f,setF]=useState<any>({name:'',slug:'',description:'',price:'',duration:'',categoryId:'',image:'',sortOrder:'0'}),[editing,setEditing]=useState<any>(null);
+ const [items,setItems]=useState<any[]>([]),[cats,setCats]=useState<any[]>([]),[f,setF]=useState<any>({name:'',slug:'',description:'',price:'',duration:'',steps:'',categoryId:'',image:'',sortOrder:'0'}),[editing,setEditing]=useState<any>(null);
  async function load(){const r=await Promise.all([api('/api/admin/services').catch(()=>[]),api('/api/admin/categories').catch(()=>[])]);setItems(r[0]);setCats(r[1])}
  useEffect(()=>{load()},[]);
- async function saveNew(e:FormEvent){e.preventDefault();try{await post('/api/admin/services',f);setF({name:'',slug:'',description:'',price:'',duration:'',categoryId:'',image:'',sortOrder:'0'});load()}catch(err:any){alert(err.message)}}
- async function saveEdit(e:FormEvent){e.preventDefault();try{await patch('/api/admin/services',{id:editing.id,name:editing.name,slug:editing.slug,description:editing.description,price:editing.price,duration:editing.duration,categoryId:editing.categoryId,image:editing.image,sortOrder:editing.sortOrder,active:editing.active});setEditing(null);load()}catch(err:any){alert(err.message)}}
+ async function saveNew(e:FormEvent){e.preventDefault();try{await post('/api/admin/services',f);setF({name:'',slug:'',description:'',price:'',duration:'',steps:'',categoryId:'',image:'',sortOrder:'0'});load()}catch(err:any){alert(err.message)}}
+ async function saveEdit(e:FormEvent){e.preventDefault();try{await patch('/api/admin/services',{id:editing.id,name:editing.name,slug:editing.slug,description:editing.description,price:editing.price,duration:editing.duration,steps:editing.steps,categoryId:editing.categoryId,image:editing.image,sortOrder:editing.sortOrder,active:editing.active});setEditing(null);load()}catch(err:any){alert(err.message)}}
  return <><Head title="Services" desc="Create and fully edit customer-bookable services."/>
  <div className="admin-panel form-panel"><form className="form grid2" onSubmit={saveNew}>
   <label>Service name<input className="input" required placeholder="Glow Facial" value={f.name} onChange={e=>setF({...f,name:e.target.value})}/></label>
   <label>Slug<input className="input" required placeholder="glow-facial" value={f.slug} onChange={e=>setF({...f,slug:e.target.value})}/></label>
   <label>Price<input className="input" required type="number" min="0" value={f.price} onChange={e=>setF({...f,price:e.target.value})}/></label>
   <label>Duration (minutes)<input className="input" required type="number" min="1" value={f.duration} onChange={e=>setF({...f,duration:e.target.value})}/></label>
+  <label>Facial steps <span className="optional">(optional)</span><input className="input" type="number" min="1" value={f.steps} onChange={e=>setF({...f,steps:e.target.value})}/></label>
   <label>Category<select className="input" required value={f.categoryId} onChange={e=>setF({...f,categoryId:e.target.value})}><option value="">Select category</option>{cats.map(c=><option key={c.id} value={c.id}>{c.name}</option>)}</select></label>
   <label>Image URL <span className="optional">(paste image URL)</span><input className="input" placeholder="https://..." value={f.image} onChange={e=>setF({...f,image:e.target.value})}/></label>
   <label className="full">Description<textarea className="input textarea" rows={3} placeholder="Service description" value={f.description} onChange={e=>setF({...f,description:e.target.value})}/></label>
@@ -113,6 +114,7 @@ function Services(){
    <label>Slug<input className="input" required value={editing.slug||''} onChange={e=>setEditing({...editing,slug:e.target.value})}/></label>
    <label>Price<input className="input" required type="number" min="0" value={editing.price??''} onChange={e=>setEditing({...editing,price:e.target.value})}/></label>
    <label>Duration (minutes)<input className="input" required type="number" min="1" value={editing.duration??''} onChange={e=>setEditing({...editing,duration:e.target.value})}/></label>
+   <label>Facial steps <span className="optional">(optional)</span><input className="input" type="number" min="1" value={editing.steps??''} onChange={e=>setEditing({...editing,steps:e.target.value})}/></label>
    <label>Category<select className="input" required value={editing.categoryId??''} onChange={e=>setEditing({...editing,categoryId:e.target.value})}><option value="">Select category</option>{cats.map(c=><option key={c.id} value={c.id}>{c.name}</option>)}</select></label>
    <label>Image URL<input className="input" value={editing.image||''} placeholder="https://..." onChange={e=>setEditing({...editing,image:e.target.value})}/></label>
    <label className="full">Description<textarea className="input textarea" rows={4} value={editing.description||''} onChange={e=>setEditing({...editing,description:e.target.value})}/></label>
