@@ -1808,3 +1808,103 @@ body{background:#fbf8f1;color:var(--ink)}
  .beauty-category-card,.beauty-service-card,.beauty-how-card,.beauty-faq-item,
  .royal-site-header,.royal-site-header *{animation:none!important;transition:none!important}
 }
+
+
+/* ===== Hero text visibility fix: slide content was inheriting 760px height ===== */
+.beauty-hero-slider .beauty-hero-slide{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  overflow:hidden;
+}
+.beauty-hero-slider .beauty-hero-slide .beauty-hero-content{
+  position:relative;
+  z-index:2;
+  width:min(1180px,92%);
+  height:100%;
+  min-height:0;
+  margin:0 auto;
+  display:flex;
+  align-items:center;
+  padding-top:24px;
+  padding-bottom:54px;
+}
+.beauty-hero-slider .beauty-hero-copy{
+  flex:0 1 650px;
+  width:min(650px,62%);
+  max-width:650px;
+  min-width:0;
+  padding:20px 0;
+  overflow:visible;
+}
+.beauty-hero-slider .beauty-hero-copy h1{
+  display:block;
+  max-height:none;
+  overflow:visible;
+  color:#fffaf4;
+  text-shadow:0 2px 18px rgba(0,0,0,.22);
+}
+.beauty-hero-slider .beauty-hero-copy p{
+  display:block;
+  overflow:visible;
+  color:#fff;
+  text-shadow:0 1px 8px rgba(0,0,0,.28);
+}
+.beauty-hero-slider .beauty-hero-actions{position:relative;z-index:3}
+.beauty-hero-slider .beauty-hero-arrow,
+.beauty-hero-slider .beauty-hero-dots{z-index:5}
+@media(max-width:1050px){
+ .beauty-hero-slider .beauty-hero-slide .beauty-hero-content{
+  width:92%;padding-top:20px;padding-bottom:52px;
+ }
+ .beauty-hero-slider .beauty-hero-copy{width:min(620px,72%)}
+}
+@media(max-width:700px){
+ .beauty-hero-slider{height:480px;min-height:480px}
+ .beauty-hero-slider .beauty-hero-slide .beauty-hero-content{
+  width:100%;
+  min-height:0;
+  height:100%;
+  align-items:center;
+  padding:24px 18px 64px;
+ }
+ .beauty-hero-slider .beauty-hero-copy{
+  width:100%;
+  max-width:540px;
+  flex:1 1 auto;
+  padding:12px 4px;
+  margin:0;
+ }
+ .beauty-hero-slider .beauty-hero-copy .beauty-script-kicker{
+  font-size:11px;line-height:1.4;margin-bottom:7px;
+ }
+ .beauty-hero-slider .beauty-hero-copy h1{
+  font-size:clamp(34px,8.5vw,43px);
+  line-height:1.06;
+  letter-spacing:-.8px;
+  margin:8px 0 12px;
+  max-width:100%;
+  overflow-wrap:normal;
+ }
+ .beauty-hero-slider .beauty-hero-copy p{
+  font-size:13px;line-height:1.5;
+  margin:0 0 14px;max-width:100%;
+ }
+ .beauty-hero-slider .beauty-hero-actions{
+  display:flex;flex-direction:column;align-items:flex-start;
+  gap:9px;margin-top:8px;
+ }
+ .beauty-hero-slider .beauty-hero-badge{
+  max-width:100%;white-space:normal;flex-wrap:wrap;
+ }
+ .beauty-hero-slider .beauty-hero-badge span{white-space:normal}
+ .beauty-hero-slider .beauty-book-btn{min-height:43px}
+ .beauty-hero-slider .beauty-hero-dots{bottom:19px;left:18px}
+ .beauty-hero-slider .beauty-hero-arrow{bottom:13px;top:auto}
+}
+@media(max-width:390px){
+ .beauty-hero-slider{height:460px;min-height:460px}
+ .beauty-hero-slider .beauty-hero-copy h1{font-size:32px}
+ .beauty-hero-slider .beauty-hero-slide .beauty-hero-content{padding-left:16px;padding-right:16px}
+}
