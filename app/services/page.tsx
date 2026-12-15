@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { db } from '@/lib/db';
 import AddToCartButton from '@/components/AddToCartButton';
+import styles from './ServiceCatalog.module.css';
 
 export const dynamic = 'force-dynamic';
 
@@ -26,19 +27,19 @@ export default async function Services({searchParams}:{searchParams:Promise<{cat
       include:{services:{where:{active:true},take:1,select:{image:true}}},
     });
     return (
-      <main className="section royal-all-categories">
+      <main className={'section '+styles.catalog}>
         <div className="container">
           <div className="eyebrow">THE ROYAL BEAUTY · EXPLORE</div>
-          <h1>Explore All Beauty Categories</h1>
-          <p className="muted">Choose a category to view its available services, prices and details.</p>
-          <div className="royal-category-grid">
+          <h1 className={styles.pageTitle}>Explore All Beauty Categories</h1>
+          <p className={styles.intro}>Choose a category to view its available services, prices and details.</p>
+          <div className={styles.categoryGrid}>
             {categories.map(category=>{
               const image=category.image?.trim()||category.services[0]?.image||fallbackCategoryImages[category.slug]||fallbackCategoryImages.facial;
-              return <Link className="royal-category-tile" href={`/services?category=${category.slug}`} key={category.id}>
+              return <Link className={styles.categoryTile} href={'/services?category='+category.slug} key={category.id}>
                 <img src={image} alt={category.name}/>
-                <span className="royal-category-shade"/>
-                <span className="royal-category-title">{category.name}</span>
-                <span className="royal-category-count">{category.services.length ? 'Explore services' : 'View category'} <b>→</b></span>
+                <span className={styles.categoryShade}/>
+                <span className={styles.categoryTitle}>{category.name}</span>
+                <span className={styles.categoryAction}>Explore services <b>→</b></span>
               </Link>;
             })}
           </div>
@@ -58,26 +59,37 @@ export default async function Services({searchParams}:{searchParams:Promise<{cat
   if(!category) return <main className="section"><div className="container"><h1>Category not found</h1><p className="muted">This category may be unavailable right now.</p><Link className="beauty-view-all" href="/services">SEE ALL CATEGORIES →</Link></div></main>;
 
   return (
-    <main className="section royal-category-services">
+    <main className={'section '+styles.catalog}>
       <div className="container">
         <div className="eyebrow">THE ROYAL BEAUTY · SERVICE MENU</div>
-        <div className="royal-category-page-head">
-          <div><h1>{category.name}</h1><p className="muted">Explore available {category.name.toLowerCase()} services, prices and durations.</p></div>
-          <Link href="/services" className="royal-back-categories">← All Categories</Link>
+        <div className={styles.pageHead}>
+          <div><h1 className={styles.pageTitle}>{category.name}</h1><p className={styles.intro}>Explore available {category.name.toLowerCase()} services, prices and durations.</p></div>
+          <Link href="/services" className={styles.backLink}>← All Categories</Link>
         </div>
         {services.length===0 ? <p className="muted">No active services are available in this category yet.</p> : (
-          <div className="cards">
+          <div className={styles.serviceList}>
             {services.map(s=>{
               const image=s.image??undefined;
-              return <article className="card service-list-card" key={s.id}>
-                <Link href={`/services/${s.slug}`} className="service-card-link">
-                  {image&&<div className="card-img"><img src={image} alt={s.name}/></div>}
-                  <div className="meta">{s.category.name}</div>
-                  <h3>{s.name}</h3>
-                  {s.description&&<p className="muted">{s.description}</p>}
-                  <div className="service-bottom"><div><div className="price">₹{s.price.toLocaleString('en-IN')}</div><div className="meta">{s.duration?`${s.duration} mins`:'Duration not listed'}{s.steps?` · ${s.steps} steps`:''} · At home</div></div><span className="service-arrow" aria-hidden="true">→</span></div>
-                </Link>
-                <AddToCartButton service={{id:s.id,name:s.name,price:s.price,duration:s.duration,image}}/>
+              return <article className={styles.serviceCard} key={s.id}>
+                <div className={styles.serviceTop}>
+                  <Link href={'/services/'+s.slug} className={styles.serviceImage}>
+                    {image ? <img src={image} alt={s.name}/> : <span className={styles.imageFallback}>THE ROYAL BEAUTY</span>}
+                  </Link>
+                  <div className={styles.serviceMain}>
+                    <div className={styles.serviceCategory}>{s.category.name}</div>
+                    <Link href={'/services/'+s.slug} className={styles.serviceName}><h2>{s.name}</h2></Link>
+                    <div className={styles.serviceMeta}>
+                      <strong>₹{s.price.toLocaleString('en-IN')}</strong>
+                      <span className={styles.duration}><span aria-hidden="true">◷</span> {s.duration ? s.duration+' mins' : 'Duration not listed'}</span>
+                    </div>
+                    <AddToCartButton service={{id:s.id,name:s.name,price:s.price,duration:s.duration,image}}/>
+                  </div>
+                </div>
+                {s.description?.trim() && <div className={styles.serviceDescription}><span className={styles.descriptionDot}/> <p>{s.description}</p></div>}
+                <div className={styles.serviceFooter}>
+                  <Link href={'/services/'+s.slug}>More info <span aria-hidden="true">→</span></Link>
+                  <span>At-home beauty service</span>
+                </div>
               </article>;
             })}
           </div>
