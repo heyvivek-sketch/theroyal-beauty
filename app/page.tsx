@@ -3,6 +3,8 @@ import { db } from '@/lib/db';
 import BeautyHeroSlider from '@/components/BeautyHeroSlider';
 import AddToCartButton from '@/components/AddToCartButton';
 
+export const dynamic = 'force-dynamic';
+
 const fallbackHero='https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?auto=format&fit=crop&w=1800&q=90';
 export default async function Home(){
   const [cats,services,settingRows,banner]=await Promise.all([
@@ -26,7 +28,7 @@ export default async function Home(){
   })) : [];
   const phone=settings.phone||settings.business_phone||'+91 77038 29192';
   const promo=settings.promo_text||'₹100 OFF on Any Beauty Service | Code: BEAUTY100 | Minimum Service Value: ₹1,299';
-  const categories = cats.map(c=>({name:c.name,slug:c.slug,image:c.services[0]?.image||fallbackHero,href:'/services?category='+c.slug}));
+  const categories = cats.map(c=>({name:c.name,slug:c.slug,image:c.image||c.services[0]?.image||fallbackHero,href:'/services?category='+c.slug}));
 
   return (
     <main className="beauty-home">
