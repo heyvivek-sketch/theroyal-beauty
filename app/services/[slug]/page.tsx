@@ -3,6 +3,22 @@ import { db } from '@/lib/db';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import AddToCartButton from '@/components/AddToCartButton';
+import type { Metadata } from 'next';
+
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://theroyalbeauty.vercel.app';
+
+export async function generateMetadata({params}:{params:Promise<{slug:string}>}):Promise<Metadata>{
+  const {slug}=await params;
+  const service=await db.service.findUnique({where:{slug},include:{category:true}});
+  if(!service || !service.active) return {title:'Service not found',robots:{index:false,follow:false}};
+  const description=service.description?.trim() || 'Book '+service.name+' at home in Delhi-NCR with The Royal Beauty. View service details, transparent pricing and convenient online booking.';
+  return {
+    title:service.name+' at Home in Delhi-NCR',
+    description,
+    alternates:{canonical:'/services/'+service.slug},
+    openGraph:{type:'website',title:service.name+' at Home | The Royal Beauty',description,url:SITE_URL+'/services/'+service.slug,images:service.image?[{url:service.image,alt:service.name}]:undefined},
+  };
+}
 
 export default async function Detail({
   params,
