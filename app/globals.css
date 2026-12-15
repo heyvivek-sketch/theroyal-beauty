@@ -1623,3 +1623,188 @@ body{background:#fbf8f1;color:var(--ink)}
  .royal-back-categories{padding:10px 14px}
 }
 @media(prefers-reduced-motion:reduce){.royal-category-tile img,.royal-category-count b{transition:none!important}}
+
+
+/* ===== Royal Beauty motion + balanced responsive hero refresh ===== */
+.beauty-hero-slider{
+  min-height:clamp(440px,43vw,590px);
+  height:clamp(440px,43vw,590px);
+  background:#2b2024;
+  border-radius:0 0 28px 28px;
+  box-shadow:0 16px 42px rgba(40,22,28,.10);
+}
+.beauty-hero-slider>.beauty-hero-content{
+  min-height:inherit;
+  height:100%;
+  align-items:center;
+  padding-top:20px;
+  padding-bottom:46px;
+}
+.beauty-hero-image img{object-position:center 42%}
+.beauty-hero-shade{
+  background:linear-gradient(90deg,rgba(30,20,24,.78) 0%,rgba(30,20,24,.57) 40%,rgba(30,20,24,.13) 75%,rgba(30,20,24,.06) 100%);
+}
+.beauty-hero-copy{
+  width:min(650px,58%);
+  max-width:650px;
+  padding:28px 0;
+  color:#fff;
+  animation:royalHeroEnter .85s cubic-bezier(.2,.75,.25,1) both;
+}
+.beauty-hero-copy .beauty-script-kicker{
+  color:#f2b7c4;
+  font-size:clamp(12px,1.1vw,15px);
+  letter-spacing:2px;
+  text-transform:uppercase;
+  animation:royalFadeUp .7s .08s both;
+}
+.beauty-hero-copy h1{
+  color:#fffaf4;
+  font-size:clamp(38px,5vw,68px);
+  line-height:1.02;
+  letter-spacing:-1.5px;
+  max-width:640px;
+  margin:13px 0 16px;
+  text-wrap:balance;
+  animation:royalFadeUp .75s .16s both;
+}
+.beauty-hero-copy p{
+  color:rgba(255,250,246,.92);
+  font-size:clamp(14px,1.35vw,17px);
+  line-height:1.65;
+  max-width:520px;
+  margin:0 0 20px;
+  animation:royalFadeUp .75s .25s both;
+}
+.beauty-hero-actions{
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:14px;
+  margin-top:4px;
+  animation:royalFadeUp .75s .34s both;
+}
+.beauty-hero-badge{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  background:rgba(255,250,247,.94);
+  border:1px solid rgba(255,255,255,.8);
+  border-radius:999px;
+  padding:9px 15px;
+  margin:0;
+  box-shadow:0 10px 28px rgba(12,8,10,.15);
+  backdrop-filter:blur(12px);
+}
+.beauty-hero-badge b{
+  color:#fff;
+  background:#a95f73;
+  border-radius:999px;
+  padding:8px 13px;
+  font-size:11px;
+  letter-spacing:.5px;
+  text-shadow:none;
+  white-space:nowrap;
+}
+.beauty-hero-badge span{
+  color:#514047;
+  font-size:11px;
+  line-height:1.3;
+  font-weight:800;
+  text-align:left;
+  white-space:nowrap;
+}
+.beauty-hero-copy .beauty-book-btn{
+  min-height:49px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:12px;
+  padding:0 24px;
+  color:#fff;
+  background:#b97886;
+  border:1px solid rgba(255,255,255,.45);
+  border-radius:999px;
+  font-size:13px;
+  letter-spacing:.7px;
+  box-shadow:0 12px 28px rgba(80,34,49,.25);
+  transition:transform .25s ease,box-shadow .25s ease,background .25s ease;
+}
+.beauty-hero-copy .beauty-book-btn span{font-size:23px}
+.beauty-hero-copy .beauty-book-btn:hover{
+  transform:translateY(-4px);
+  background:#a96175;
+  box-shadow:0 17px 35px rgba(80,34,49,.32);
+}
+.beauty-hero-slide .beauty-hero-image img{transform:scale(1.035);transition:transform 8s cubic-bezier(.15,.6,.2,1)}
+.beauty-hero-slide.is-active .beauty-hero-image img{transform:scale(1.12)}
+.beauty-hero-slide.is-active .beauty-hero-copy h1{animation:royalFadeUp .8s .12s both}
+.beauty-hero-slide.is-active .beauty-hero-copy p{animation:royalFadeUp .8s .22s both}
+.beauty-hero-slide.is-active .beauty-hero-actions{animation:royalFadeUp .8s .32s both}
+.beauty-hero-arrow{width:42px;height:42px;font-size:29px;color:#523a42;border-color:rgba(255,255,255,.7);transition:transform .22s ease,background .22s ease}
+.beauty-hero-arrow:hover{transform:translateY(-50%) scale(1.1)}
+.beauty-hero-dots{bottom:19px}
+.beauty-hero-dot{height:8px;width:8px}
+.beauty-hero-dot.is-active{width:25px}
+.royal-site-header{transition:box-shadow .25s ease,background .25s ease}
+.royal-site-header .royal-brand{transition:transform .25s ease}
+.royal-site-header .royal-brand:hover{transform:translateY(-2px)}
+.royal-desktop-nav a{transition:color .22s ease,transform .22s ease}
+.royal-desktop-nav a:hover{transform:translateY(-2px)}
+.royal-book-btn{transition:transform .25s ease,box-shadow .25s ease,background .25s ease}
+.royal-book-btn:hover{transform:translateY(-3px);box-shadow:0 12px 24px rgba(185,120,136,.3)}
+.beauty-category-card,.beauty-service-card,.beauty-how-card,.beauty-faq-item{
+  animation:royalFadeUp .7s both;
+  animation-timing-function:cubic-bezier(.2,.7,.25,1);
+}
+.beauty-category-card:nth-child(2),.beauty-service-card:nth-child(2){animation-delay:.08s}
+.beauty-category-card:nth-child(3),.beauty-service-card:nth-child(3){animation-delay:.16s}
+.beauty-category-card:nth-child(4),.beauty-service-card:nth-child(4){animation-delay:.24s}
+.beauty-category-card:nth-child(5),.beauty-service-card:nth-child(5){animation-delay:.32s}
+.beauty-category-card:nth-child(6),.beauty-service-card:nth-child(6){animation-delay:.4s}
+.beauty-category-card img{transition:transform .7s cubic-bezier(.2,.7,.25,1),filter .4s}
+.beauty-category-card:hover img{transform:scale(1.07);filter:saturate(1.08)}
+.beauty-view-all{transition:transform .25s ease,box-shadow .25s ease}
+.beauty-view-all:hover{transform:translateY(-3px);box-shadow:0 15px 30px rgba(185,120,136,.28)}
+@keyframes royalFadeUp{from{opacity:0;transform:translate3d(0,22px,0)}to{opacity:1;transform:translate3d(0,0,0)}}
+@keyframes royalHeroEnter{from{opacity:0;transform:translate3d(-24px,0,0)}to{opacity:1;transform:translate3d(0,0,0)}}
+@media(max-width:1050px){
+ .beauty-hero-slider{height:clamp(420px,48vw,520px);min-height:420px}
+ .beauty-hero-slider>.beauty-hero-content{min-height:inherit}
+ .beauty-hero-copy{width:min(620px,68%)}
+ .beauty-hero-copy h1{font-size:clamp(38px,5.5vw,58px)}
+ .beauty-hero-actions{gap:10px}
+ .beauty-hero-badge{padding:8px 11px;gap:7px}
+ .beauty-hero-badge b{font-size:10px;padding:7px 10px}
+ .beauty-hero-badge span{font-size:10px}
+}
+@media(max-width:700px){
+ .beauty-hero-slider{height:440px;min-height:440px;border-radius:0 0 20px 20px}
+ .beauty-hero-slider>.beauty-hero-content{height:100%;min-height:inherit;padding-top:10px;padding-bottom:40px}
+ .beauty-hero-image img{object-position:58% center}
+ .beauty-hero-shade{background:linear-gradient(90deg,rgba(24,16,20,.78),rgba(24,16,20,.42) 68%,rgba(24,16,20,.18))}
+ .beauty-hero-copy{width:100%;max-width:540px;padding:18px 22px}
+ .beauty-hero-copy .beauty-script-kicker{font-size:11px;letter-spacing:1.5px}
+ .beauty-hero-copy h1{font-size:clamp(34px,9vw,46px);line-height:1.02;margin:10px 0 12px;max-width:480px}
+ .beauty-hero-copy p{font-size:13px;line-height:1.5;margin-bottom:15px;max-width:440px}
+ .beauty-hero-actions{align-items:flex-start;gap:9px;flex-direction:column}
+ .beauty-hero-badge{padding:7px 10px;gap:7px}
+ .beauty-hero-badge b{font-size:9px;padding:7px 9px}
+ .beauty-hero-badge span{font-size:9px}
+ .beauty-hero-copy .beauty-book-btn{min-height:43px;padding:0 19px;font-size:11px}
+ .beauty-hero-arrow{width:34px;height:34px;font-size:24px;top:auto;bottom:15px}
+ .beauty-hero-prev{left:auto;right:62px}
+ .beauty-hero-next{right:18px}
+ .beauty-hero-dots{left:18px;bottom:20px;transform:none;padding:6px 9px}
+}
+@media(max-width:390px){
+ .beauty-hero-slider{height:420px;min-height:420px}
+ .beauty-hero-copy{padding:14px 18px}
+ .beauty-hero-copy h1{font-size:33px}
+ .beauty-hero-copy p{font-size:12px}
+}
+@media(prefers-reduced-motion:reduce){
+ .beauty-hero-copy,.beauty-hero-copy *,.beauty-hero-slide,.beauty-hero-slide .beauty-hero-image img,
+ .beauty-category-card,.beauty-service-card,.beauty-how-card,.beauty-faq-item,
+ .royal-site-header,.royal-site-header *{animation:none!important;transition:none!important}
+}

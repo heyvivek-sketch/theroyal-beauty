@@ -94,14 +94,15 @@ export default function BeautyHeroSlider({ slides = [] }: { slides?: Slide[] }) 
               <h1>{slide.title}</h1>
               {slide.subtitle && <p>{slide.subtitle}</p>}
 
-              <div className="beauty-hero-badge">
-                <b>{slide.badge || 'FREE PEDICURE'}</b>
-                <span>On services above ₹1,499*</span>
+              <div className="beauty-hero-actions">
+                <div className="beauty-hero-badge">
+                  <b>{slide.badge || 'FREE PEDICURE'}</b>
+                  <span>On services above ₹1,499*</span>
+                </div>
+                <Link href={slide.link || '/booking'} className="beauty-book-btn">
+                  {slide.buttonText || 'BOOK NOW'} <span>›</span>
+                </Link>
               </div>
-
-              <Link href={slide.link || '/booking'} className="beauty-book-btn">
-                {slide.buttonText || 'BOOK NOW'} <span>›</span>
-              </Link>
             </div>
           </div>
         </div>
