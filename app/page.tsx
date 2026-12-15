@@ -28,7 +28,33 @@ export default async function Home(){
   })) : [];
   const phone=settings.phone||settings.business_phone||'+91 77038 29192';
   const promo=settings.promo_text||'₹100 OFF on Any Beauty Service | Code: BEAUTY100 | Minimum Service Value: ₹1,299';
-  const categories = cats.map(c=>({name:c.name,slug:c.slug,image:c.image||c.services[0]?.image||fallbackHero,href:'/services?category='+c.slug}));
+  // Keep category artwork independent from service artwork. If old DB rows share
+  // the same category image, use a category-specific fallback instead of repeating it.
+  const categoryFallbackImages: Record<string, string> = {
+    facial: 'https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=1400&q=85',
+    waxing: 'https://images.unsplash.com/photo-1515377905703-c4788e51af15?auto=format&fit=crop&w=1400&q=85',
+    'face-wax': 'https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?auto=format&fit=crop&w=1400&q=85',
+    threading: 'https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&w=1400&q=85',
+    makeup: 'https://images.unsplash.com/photo-1512496015851-a90fb38ba796?auto=format&fit=crop&w=1400&q=85',
+    'mani-pedi': 'https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=1400&q=85',
+    pedicure: 'https://images.unsplash.com/photo-1519014816548-bf5fe059798b?auto=format&fit=crop&w=1400&q=85',
+    manicure: 'https://images.unsplash.com/photo-1610992015732-2449b76344bc?auto=format&fit=crop&w=1400&q=85',
+    raaga: 'https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=1400&q=85',
+    bleach: 'https://images.unsplash.com/photo-1516975080664-ed2fc6a32937?auto=format&fit=crop&w=1400&q=85',
+    massage: 'https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=1400&q=85',
+    polishing: 'https://images.unsplash.com/photo-1519415510236-718bdfcd89c8?auto=format&fit=crop&w=1400&q=85',
+    'honey-wax': 'https://images.unsplash.com/photo-1515377905703-c4788e51af15?auto=format&fit=crop&w=1400&q=85',
+    'rica-wax': 'https://images.unsplash.com/photo-1515377905703-c4788e51af15?auto=format&fit=crop&w=1400&q=85',
+  };
+  const usedCategoryImages = new Set<string>();
+  const categories = cats.map(c => {
+    const storedImage = c.image?.trim();
+    const image = storedImage && !usedCategoryImages.has(storedImage)
+      ? storedImage
+      : categoryFallbackImages[c.slug] || fallbackHero;
+    usedCategoryImages.add(image);
+    return { name: c.name, slug: c.slug, image, href: '/services?category=' + c.slug };
+  });
 
   return (
     <main className="beauty-home">

@@ -16,7 +16,7 @@ async function main() {
     const category = categories[index];
     const saved = await db.category.upsert({
       where: { slug: category.slug },
-      update: { name: category.name, sortOrder: index, active: true },
+      update: { name: category.name, sortOrder: index, active: true, image: null },
       create: { name: category.name, slug: category.slug, sortOrder: index, active: true, image: null },
     });
     categoryIds.set(category.slug, saved.id);
@@ -38,6 +38,7 @@ async function main() {
         duration: service.duration,
         steps: service.steps,
         categoryId,
+        image: service.image,
         sortOrder: index,
         active: true,
       },
