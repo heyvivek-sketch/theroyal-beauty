@@ -1,6 +1,7 @@
 import './globals.css';
 import SiteHeader from '@/components/SiteHeader';
 import SiteFooter from '@/components/SiteFooter';
+import RoyalLoyaltyPopup from '@/components/RoyalLoyaltyPopup';
 import { CartProvider } from '@/components/CartProvider';
 import { db } from '@/lib/db';
 
@@ -14,5 +15,5 @@ export async function generateMetadata(){
 
 export default async function RootLayout({children}:{children:React.ReactNode}){
  const settings=await getSettings();
- return <html lang="en"><body><CartProvider><SiteHeader settings={settings}/>{children}<SiteFooter settings={settings}/></CartProvider></body></html>;
+ return <html lang="en"><body><CartProvider><SiteHeader settings={settings}/><RoyalLoyaltyPopup/>{children}<SiteFooter settings={settings}/></CartProvider></body></html>;
 }
