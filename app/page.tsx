@@ -8,7 +8,7 @@ export const dynamic = 'force-dynamic';
 const fallbackHero='https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?auto=format&fit=crop&w=1800&q=90';
 export default async function Home(){
   const [cats,services,settingRows,banner]=await Promise.all([
-    db.category.findMany({where:{active:true},take:12,orderBy:{sortOrder:'asc'},include:{services:{where:{active:true},take:1,orderBy:{sortOrder:'asc'},select:{image:true}}}}),
+    db.category.findMany({where:{active:true},take:100,orderBy:{sortOrder:'asc'},include:{services:{where:{active:true},take:1,orderBy:{sortOrder:'asc'},select:{image:true}}}}),
     db.service.findMany({where:{active:true},take:6,orderBy:{sortOrder:'asc'},include:{category:true}}),
     db.siteSetting.findMany(),
     db.banner.findMany({where:{active:true},orderBy:{sortOrder:'asc'}})
@@ -47,7 +47,7 @@ export default async function Home(){
     'rica-wax': 'https://images.unsplash.com/photo-1515377905703-c4788e51af15?auto=format&fit=crop&w=1400&q=85',
   };
   const usedCategoryImages = new Set<string>();
-  const categories = cats.map(c => {
+  const categories = cats.slice(0, 6).map(c => {
     const storedImage = c.image?.trim();
     const image = storedImage && !usedCategoryImages.has(storedImage)
       ? storedImage
