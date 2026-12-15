@@ -1527,3 +1527,68 @@ body{background:#fbf8f1;color:var(--ink)}
 @keyframes royalLoyaltyRise{from{opacity:0;transform:translateY(15px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
 @media(max-width:520px){.royal-loyalty-overlay{padding:13px}.royal-loyalty-modal{padding:29px 21px 21px;border-radius:20px;max-height:92vh}.royal-loyalty-crown{width:48px;height:48px;font-size:29px}.royal-loyalty-modal h2{font-size:22px}.royal-loyalty-offer{padding:15px 8px}.royal-loyalty-intro{font-size:13px}.royal-loyalty-copy{font-size:11px}.royal-loyalty-terms{padding:12px 13px}.royal-loyalty-signoff{font-size:12px}}
 @media(prefers-reduced-motion:reduce){.royal-loyalty-overlay,.royal-loyalty-modal{animation:none}}
+
+
+/* Refined category photography cards + subtle motion */
+.beauty-categories .beauty-category-list{
+  gap:20px 24px;
+}
+.beauty-categories .beauty-category-card{
+  height:218px;
+  border-radius:20px;
+  box-shadow:0 7px 22px rgba(44,27,33,.075);
+  isolation:isolate;
+  transform:translateZ(0);
+  animation:royalCategoryEnter .65s cubic-bezier(.2,.7,.25,1) both;
+}
+.beauty-categories .beauty-category-card:nth-child(3n + 2){animation-delay:90ms}
+.beauty-categories .beauty-category-card:nth-child(3n){animation-delay:180ms}
+.beauty-categories .beauty-category-card img{
+  display:block;
+  transform:scale(1.001);
+  transition:transform .7s cubic-bezier(.2,.7,.25,1),filter .5s ease;
+}
+.beauty-categories .beauty-category-card:hover img,
+.beauty-categories .beauty-category-card:focus-visible img{
+  transform:scale(1.055);
+  filter:saturate(1.06);
+}
+.beauty-categories .beauty-category-overlay{
+  background:linear-gradient(90deg,rgba(20,14,17,.18),rgba(20,14,17,.02) 65%,rgba(20,14,17,.12));
+  transition:background .35s ease;
+}
+.beauty-categories .beauty-category-card:hover .beauty-category-overlay{
+  background:linear-gradient(90deg,rgba(20,14,17,.28),rgba(20,14,17,.04) 70%,rgba(20,14,17,.16));
+}
+.beauty-categories .beauty-category-card h3{
+  left:22px;
+  top:20px;
+  max-width:52%;
+  font-size:clamp(21px,1.65vw,26px);
+  line-height:1.2;
+  color:#fff;
+  text-shadow:0 2px 14px rgba(0,0,0,.35);
+  transition:transform .35s ease;
+}
+.beauty-categories .beauty-category-card:hover h3{transform:translateY(-3px)}
+.beauty-categories .beauty-view-all{transition:transform .25s ease,box-shadow .25s ease}
+.beauty-categories .beauty-view-all:hover{transform:translateY(-3px);box-shadow:0 14px 28px rgba(189,120,136,.28)}
+@keyframes royalCategoryEnter{
+  from{opacity:0;transform:translateY(14px)}
+  to{opacity:1;transform:translateY(0)}
+}
+@media(max-width:1000px){
+  .beauty-categories .beauty-category-card{height:205px}
+  .beauty-categories .beauty-category-card h3{font-size:23px}
+}
+@media(max-width:600px){
+  .beauty-categories .beauty-category-list{gap:16px}
+  .beauty-categories .beauty-category-card{height:205px;border-radius:18px}
+  .beauty-categories .beauty-category-card h3{left:19px;top:18px;font-size:24px}
+}
+@media(prefers-reduced-motion:reduce){
+  .beauty-categories .beauty-category-card,
+  .beauty-categories .beauty-category-card img,
+  .beauty-categories .beauty-category-card h3,
+  .beauty-categories .beauty-view-all{animation:none!important;transition:none!important}
+}
