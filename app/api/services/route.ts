@@ -1,9 +1,10 @@
 import { NextResponse } from "next/server";
 import { db } from "@/lib/db";
 
-// The service catalogue changes infrequently; cache it briefly at the edge.
-// This endpoint is also used by the cart to refresh authoritative prices.
-export const revalidate = 60;
+// Public catalogue is intentionally uncached so image URL edits in the admin
+// panel appear immediately on the booking and service pages.
+export const dynamic = "force-dynamic";
+export const revalidate = 0;
 
 export async function GET() {
   const services = await db.service.findMany({
@@ -29,6 +30,6 @@ export async function GET() {
   });
 
   return NextResponse.json(services, {
-    headers: { "Cache-Control": "public, s-maxage=60, stale-while-revalidate=300" },
+    headers: { "Cache-Control": "no-store, max-age=0" },
   });
 }
