@@ -6,6 +6,7 @@ import RoyalLoyaltyPopup from '@/components/RoyalLoyaltyPopup';
 import { CartProvider } from '@/components/CartProvider';
 import { db } from '@/lib/db';
 import { cache } from 'react';
+import { Analytics } from '@vercel/analytics/next';
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://theroyalbeauty.vercel.app';
 
@@ -71,5 +72,6 @@ export default async function RootLayout({children}:{children:React.ReactNode}){
   return <html lang="en"><body>
     <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(structuredData).replace(/</g,'\\u003c')}} />
     <CartProvider><SiteHeader settings={settings}/><RoyalLoyaltyPopup/>{children}<SiteFooter settings={settings}/></CartProvider>
+    <Analytics />
   </body></html>;
 }
