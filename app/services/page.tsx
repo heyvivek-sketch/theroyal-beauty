@@ -69,7 +69,8 @@ export default async function Services({searchParams}:{searchParams:Promise<{cat
         {services.length===0 ? <p className="muted">No active services are available in this category yet.</p> : (
           <div className={styles.serviceList}>
             {services.map(s=>{
-              const image=s.image??undefined;
+              const storedImage=s.image?.trim();
+              const image=storedImage && !storedImage.toLowerCase().endsWith('.svg') ? storedImage : fallbackCategoryImages[s.category.slug] || fallbackCategoryImages.facial;
               return <article className={styles.serviceCard} key={s.id}>
                 <div className={styles.serviceTop}>
                   <Link href={'/services/'+s.slug} className={styles.serviceImage}>
