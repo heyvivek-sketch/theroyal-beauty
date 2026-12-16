@@ -21,17 +21,29 @@ const fallbackSlides: Slide[] = [
 
 export default function BeautyHeroSlider({ slides = [] }: { slides?: Slide[] }) {
   const items = slides.length ? slides : fallbackSlides;
+  const [isMobile, setIsMobile] = useState(false);
+  const visibleItems = items.filter(slide => isMobile ? slide.showMobile !== false : slide.showDesktop !== false);
   const [active, setActive] = useState(0);
   const [paused, setPaused] = useState(false);
   const [touchStart, setTouchStart] = useState<number | null>(null);
 
   useEffect(() => {
-    if (paused || items.length < 2) return;
-    const timer = window.setInterval(() => setActive(current => (current + 1) % items.length), 5500);
-    return () => window.clearInterval(timer);
-  }, [paused, items.length]);
+    const media = window.matchMedia('(max-width: 700px)');
+    const update = () => setIsMobile(media.matches);
+    update();
+    media.addEventListener('change', update);
+    return () => media.removeEventListener('change', update);
+  }, []);
 
-  const goTo = (index: number) => setActive((index + items.length) % items.length);
+  useEffect(() => { setActive(0); }, [isMobile]);
+
+  useEffect(() => {
+    if (paused || visibleItems.length < 2) return;
+    const timer = window.setInterval(() => setActive(current => (current + 1) % visibleItems.length), 5500);
+    return () => window.clearInterval(timer);
+  }, [paused, visibleItems.length]);
+
+  const goTo = (index: number) => setActive((index + visibleItems.length) % visibleItems.length);
   const next = () => goTo(active + 1);
   const prev = () => goTo(active - 1);
 
@@ -51,7 +63,7 @@ export default function BeautyHeroSlider({ slides = [] }: { slides?: Slide[] }) 
       aria-roledescription="carousel"
       aria-label="Featured beauty images"
     >
-      {items.map((slide, index) => (
+      {visibleItems.map((slide, index) => (
         <div key={slide.id} className={'beauty-hero-slide' + (index === active ? ' is-active' : '') + (slide.showDesktop === false ? ' no-desktop' : '') + (slide.showMobile === false ? ' no-mobile' : '')} aria-hidden={index !== active}>
           <Link href={slide.link || '/booking'} className="beauty-hero-image-only-link" tabIndex={index === active ? 0 : -1} aria-label="View beauty services">
             <picture>
@@ -61,7 +73,7 @@ export default function BeautyHeroSlider({ slides = [] }: { slides?: Slide[] }) 
           </Link>
         </div>
       ))}
-      {items.length > 1 && (
+      {visibleItems.length > 1 && (
         <>
           <button type="button" className="beauty-hero-arrow beauty-hero-prev" onClick={prev} aria-label="Previous slide">‹</button>
           <button type="button" className="beauty-hero-arrow beauty-hero-next" onClick={next} aria-label="Next slide">›</button>
