@@ -17,11 +17,15 @@ export default async function Home(){
   const brand=settings.business_name||'The Royal Beauty';
   const city=settings.business_city||'Delhi-NCR';
   const hours=settings.opening_hours||'9:00 AM – 7:30 PM';
-  const heroSlides = banner.length ? banner.map(b => ({
+  const heroSlides = banner.filter(b => b.showDesktop || b.showMobile).map(b => ({
     id: b.id,
-    image: b.image || fallbackHero,
+    image: b.desktopImage || b.image || b.mobileImage || fallbackHero,
+    desktopImage: b.desktopImage || b.image || fallbackHero,
+    mobileImage: b.mobileImage || b.image || b.desktopImage || fallbackHero,
+    showDesktop: b.showDesktop,
+    showMobile: b.showMobile,
     link: b.link || '/booking'
-  })) : [];
+  }));
   const phone=settings.phone||settings.business_phone||'+91 77038 29192';
   const promo=settings.promo_text||'₹100 OFF on Any Beauty Service | Code: BEAUTY100 | Minimum Service Value: ₹1,299';
   // Keep category artwork independent from service artwork. If old DB rows share
