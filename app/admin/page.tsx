@@ -2,10 +2,10 @@
 
 import { useEffect, useState, type FormEvent, type ReactNode } from 'react';
 
-type Tab = 'Overview'|'Bookings'|'Customers'|'Services'|'Categories'|'Staff'|'Coupons'|'Slots'|'Areas'|'Reviews'|'Banners'|'Payments'|'Settings'|'Notifications';
+type Tab = 'Overview'|'Bookings'|'Customers'|'Services'|'Packages'|'Categories'|'Staff'|'Coupons'|'Slots'|'Areas'|'Reviews'|'Banners'|'Payments'|'Settings'|'Notifications';
 const tabs:{name:Tab;icon:string}[]=[
  {name:'Overview',icon:'⌂'},{name:'Bookings',icon:'▣'},{name:'Customers',icon:'♙'},
- {name:'Services',icon:'✦'},{name:'Categories',icon:'◈'},{name:'Staff',icon:'♙'},
+ {name:'Services',icon:'✦'},{name:'Packages',icon:'♕'},{name:'Categories',icon:'◈'},{name:'Staff',icon:'♙'},
  {name:'Coupons',icon:'%'},{name:'Slots',icon:'◷'},{name:'Areas',icon:'⌖'},
  {name:'Reviews',icon:'★'},{name:'Banners',icon:'▤'},{name:'Payments',icon:'₹'},
  {name:'Settings',icon:'⚙'},{name:'Notifications',icon:'✉'}
@@ -51,7 +51,7 @@ export default function Admin(){
   <div className="admin-main"><header className="admin-topbar"><button className="mobile-menu" aria-label={mobile?'Close admin menu':'Open admin menu'} onClick={()=>setMobile(!mobile)}>{mobile?'×':'☰'}</button><h1>{tab}</h1><div className="admin-top-actions"><a href="/" target="_blank" className="admin-view-btn">View website ↗</a></div></header>
   <section className="admin-content">
    {tab==='Overview'&&<Overview data={data} go={setTab}/>}
-   {tab==='Bookings'&&<Bookings/>}{tab==='Customers'&&<Customers/>}{tab==='Services'&&<Services/>}{tab==='Categories'&&<Categories/>}
+   {tab==='Bookings'&&<Bookings/>}{tab==='Customers'&&<Customers/>}{tab==='Services'&&<Services/>}{tab==='Packages'&&<Packages/>}{tab==='Categories'&&<Categories/>}
    {tab==='Staff'&&<Staff/>}{tab==='Coupons'&&<Coupons/>}{tab==='Slots'&&<Slots/>}{tab==='Areas'&&<Areas/>}
    {tab==='Reviews'&&<Reviews/>}{tab==='Banners'&&<Banners/>}{tab==='Payments'&&<Payments/>}{tab==='Settings'&&<Settings/>}{tab==='Notifications'&&<Notifications/>}
   </section></div>
@@ -125,6 +125,36 @@ function Services(){
   </form>
  </div></div>}
  </>
+}
+
+
+function Packages(){
+ const blank={name:'',slug:'',packageType:'',tagline:'',description:'',includes:'',freebie:'',actualValue:'',price:'',image:'',sortOrder:'0',active:true};
+ const [items,setItems]=useState<any[]>([]),[form,setForm]=useState<any>(blank),[editing,setEditing]=useState<any>(null);
+ async function load(){setItems(await api('/api/admin/packages').catch(()=>[]))}
+ useEffect(()=>{load()},[]);
+ async function saveNew(e:FormEvent){e.preventDefault();try{await post('/api/admin/packages',form);setForm(blank);load()}catch(err:any){alert(err.message)}}
+ async function saveEdit(e:FormEvent){e.preventDefault();try{await patch('/api/admin/packages',{...editing});setEditing(null);load()}catch(err:any){alert(err.message)}}
+ async function remove(item:any){if(!confirm('Delete '+item.name+'?'))return;try{await api('/api/admin/packages?id='+item.id,{method:'DELETE'});load()}catch(err:any){alert(err.message)}}
+ const fields=(value:any,set:(v:any)=>void)=><>
+  <label>Package name<input className="input" required value={value.name||''} onChange={e=>set({...value,name:e.target.value})} placeholder="Royal Bridal Glow Package"/></label>
+  <label>Slug<input className="input" required value={value.slug||''} onChange={e=>set({...value,slug:e.target.value})} placeholder="royal-bridal-glow"/></label>
+  <label>Package type<input className="input" required value={value.packageType||''} onChange={e=>set({...value,packageType:e.target.value})} placeholder="Bridal / Premium / Glow"/></label>
+  <label>Tagline<input className="input" value={value.tagline||''} onChange={e=>set({...value,tagline:e.target.value})} placeholder="Bridal Luxury • Head to Toe Care"/></label>
+  <label>Actual value (₹)<input className="input" type="number" min="0" required value={value.actualValue??''} onChange={e=>set({...value,actualValue:e.target.value})}/></label>
+  <label>Special price (₹)<input className="input" type="number" min="0" required value={value.price??''} onChange={e=>set({...value,price:e.target.value})}/></label>
+  <label className="full">Short description<textarea className="input textarea" rows={2} value={value.description||''} onChange={e=>set({...value,description:e.target.value})}/></label>
+  <label className="full">Package includes <span className="optional">(one service per line)</span><textarea className="input textarea" rows={7} required value={Array.isArray(value.includes)?value.includes.join('\n'):value.includes||''} onChange={e=>set({...value,includes:e.target.value})}/></label>
+  <label className="full">Freebie / bonus <span className="optional">(optional)</span><input className="input" value={value.freebie||''} onChange={e=>set({...value,freebie:e.target.value})} placeholder="Free consultation"/></label>
+  <label className="full">Package image URL<input className="input" value={value.image||''} onChange={e=>set({...value,image:e.target.value})} placeholder="https://..."/></label>
+  <label>Display order<input className="input" type="number" min="0" value={value.sortOrder??0} onChange={e=>set({...value,sortOrder:e.target.value})}/></label>
+  {'active' in value&&<label className="admin-check"><input type="checkbox" checked={!!value.active} onChange={e=>set({...value,active:e.target.checked})}/> Active on website</label>}
+ </>;
+ return <><Head title="Beauty Packages" desc="Create special offers with package type, inclusions, actual value and discounted price."/>
+ <div className="admin-panel form-panel"><form className="form grid2" onSubmit={saveNew}>{fields(form,setForm)}<div><button className="btn">+ Add beauty package</button></div></form></div>
+ <div className="admin-list">{items.map(p=><div className="entity-row" key={p.id}><div className="service-admin-thumb">{p.image?<img src={p.image} alt=""/>:<span>♕</span>}</div><div className="entity-main"><b>{p.name}</b><span>{p.packageType} · {money(p.price)} (was {money(p.actualValue)}) · {p.includes?.length||0} inclusions</span></div><span className={'status-pill '+(p.active?'success':'muted-pill')}>{p.active?'Active':'Disabled'}</span><Toggle active={p.active} onClick={async()=>{await patch('/api/admin/packages',{id:p.id,active:!p.active});load()}}/><button className="text-btn" onClick={()=>setEditing({...p,includes:(p.includes||[]).join('\n')})}>Edit</button><button className="text-btn danger-text-btn" onClick={()=>remove(p)}>Delete</button></div>)}</div>
+ {editing&&<div className="admin-modal-backdrop" onClick={()=>setEditing(null)}><div className="admin-edit-modal" onClick={e=>e.stopPropagation()}><div className="admin-modal-head"><div><span className="eyebrow">PACKAGE EDITOR</span><h3>Edit beauty package</h3><p>Update package pricing, category and included services.</p></div><button className="admin-modal-close" onClick={()=>setEditing(null)}>×</button></div><form className="form grid2" onSubmit={saveEdit}>{fields(editing,setEditing)}<div className="admin-modal-actions"><button type="button" className="btn secondary-btn" onClick={()=>setEditing(null)}>Cancel</button><button className="btn">Save package</button></div></form></div></div>}
+ </>;
 }
 
 function Categories(){
