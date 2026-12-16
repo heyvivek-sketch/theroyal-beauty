@@ -168,7 +168,80 @@ function Areas(){const [items,setItems]=useState<any[]>([]),[city,setCity]=useSt
 
 function Reviews(){const [items,setItems]=useState<any[]>([]);async function load(){setItems(await api('/api/admin/reviews').catch(()=>[]))}useEffect(()=>{load()},[]);return <><Head title="Reviews" desc="Approve customer feedback before publishing it."/>{!items.length?<Empty text="No reviews yet."/>:<div className="review-grid">{items.map(r=><div className="review-card" key={r.id}><div className="stars">{'★'.repeat(Math.max(0,Math.min(5,r.rating)))}<span>{r.customer?.name||'Customer'}</span></div><p>{r.comment||'No comment provided.'}</p><small>{r.approved?'Published':'Waiting for approval'} · {new Date(r.createdAt).toLocaleDateString('en-IN')}</small><button className="text-btn" onClick={async()=>{await patch('/api/admin/reviews',{id:r.id,approved:!r.approved});load()}}>{r.approved?'Hide review':'Approve review'}</button></div>)}</div>}</>}
 
-function Banners(){const [items,setItems]=useState<any[]>([]),[f,setF]=useState({image:'',link:'/booking',sortOrder:'0'});async function load(){setItems(await api('/api/admin/banners').catch(()=>[]))}useEffect(()=>{load()},[]);return <><Head title="Homepage image slider" desc="Upload image-only homepage slides. No headline or description text will be placed over your images."/><div className="admin-panel form-panel"><div className="banner-admin-guide"><b>Homepage image slider</b><span>Add a public HTTPS image URL. The homepage will display the image without any headline, description, badge or text overlay. Active images rotate automatically.</span></div><form className="form grid2" onSubmit={async e=>{e.preventDefault();try{await post('/api/admin/banners',f);setF({image:'',link:'/booking',sortOrder:String(items.length)});load()}catch(err:any){alert(err.message)}}}><label className="full">Hero image URL<input className="input" required placeholder="https://your-image-url.com/hero.jpg" value={f.image} onChange={e=>setF({...f,image:e.target.value})}/><small className="field-help">Use a public HTTPS image URL. Recommended: wide 16:9 or 3:2 image.</small></label><label>Image click destination<input className="input" placeholder="/booking" value={f.link} onChange={e=>setF({...f,link:e.target.value})}/></label><label>Slide order<input className="input" type="number" min="0" value={f.sortOrder} onChange={e=>setF({...f,sortOrder:e.target.value})}/></label>{f.image&&<div className="banner-live-preview full"><div className="banner-preview-image"><img src={f.image} alt="Homepage slide preview"/></div></div>}<div><button className="btn">+ Add image slide</button></div></form></div><div className="admin-list">{items.map(b=><div className="entity-row" key={b.id}><div className="banner-thumb">{b.image?<img src={b.image} alt="" />:'✦'}</div><div className="entity-main"><b>Homepage image</b><span>{b.link||'/booking'}</span></div><span className="status-pill">{b.active?'Active':'Disabled'}</span><button className="text-btn" onClick={async()=>{const image=prompt('Hero image URL',b.image||'');if(image===null)return;const link=prompt('Image click destination',b.link||'/booking');if(link===null)return;await patch('/api/admin/banners',{id:b.id,image,link});load()}}>Edit image</button><Toggle active={b.active} onClick={async()=>{await patch('/api/admin/banners',{id:b.id,active:!b.active});load()}}/></div>)}</div></>}
+function Banners(){
+ const empty={desktopImage:'',mobileImage:'',showDesktop:true,showMobile:true,link:'/booking',sortOrder:'0'};
+ const [items,setItems]=useState<any[]>([]);
+ const [form,setForm]=useState<any>(empty);
+ const [editingId,setEditingId]=useState<number|null>(null);
+ const [saving,setSaving]=useState(false);
+ async function load(){setItems(await api('/api/admin/banners').catch(()=>[]))}
+ useEffect(()=>{load()},[]);
+ function reset(){setForm({...empty,sortOrder:String(items.length)});setEditingId(null)}
+ function edit(b:any){
+  setEditingId(b.id);
+  setForm({
+   desktopImage:b.desktopImage||b.image||'',
+   mobileImage:b.mobileImage||b.image||'',
+   showDesktop:b.showDesktop!==false,
+   showMobile:b.showMobile!==false,
+   link:b.link||'/booking',
+   sortOrder:String(b.sortOrder??0)
+  });
+  window.scrollTo({top:0,behavior:'smooth'});
+ }
+ async function save(e:FormEvent){
+  e.preventDefault();
+  if(!form.showDesktop&&!form.showMobile){alert('Select Desktop, Mobile or both.');return}
+  if(form.showDesktop&&!form.desktopImage.trim()){alert('Add the Desktop image URL.');return}
+  if(form.showMobile&&!form.mobileImage.trim()){alert('Add the Mobile image URL.');return}
+  setSaving(true);
+  try{
+   const payload={...form,sortOrder:Number(form.sortOrder||0)};
+   if(editingId) await patch('/api/admin/banners',{id:editingId,...payload});
+   else await post('/api/admin/banners',payload);
+   reset();await load();
+  }catch(err:any){alert(err.message||'Could not save banner.')}
+  finally{setSaving(false)}
+ }
+ return <>
+  <Head title="Homepage image slider" desc="Set different hero images for desktop and mobile screens. Choose exactly where each slide should appear."/>
+  <div className="admin-panel form-panel">
+   <div className="banner-admin-guide"><b>{editingId?'Edit responsive banner':'Add responsive homepage banner'}</b><span>Desktop and phone can use different images. Tick both devices to show the same slide on both, or upload separate images for each screen.</span></div>
+   <form className="form grid2" onSubmit={save}>
+    <div className="full banner-device-options">
+     <b>Show this slide on</b>
+     <label className="admin-check"><input type="checkbox" checked={form.showDesktop} onChange={e=>setForm({...form,showDesktop:e.target.checked})}/> Desktop / Laptop</label>
+     <label className="admin-check"><input type="checkbox" checked={form.showMobile} onChange={e=>setForm({...form,showMobile:e.target.checked})}/> Mobile / Phone</label>
+    </div>
+    {form.showDesktop&&<label className="full">Desktop banner image URL
+     <input className="input" required placeholder="https://.../desktop-banner.jpg" value={form.desktopImage} onChange={e=>setForm({...form,desktopImage:e.target.value})}/>
+     <small className="field-help">Use a wide landscape image designed for desktop screens.</small>
+    </label>}
+    {form.showMobile&&<label className="full">Mobile banner image URL
+     <input className="input" required placeholder="https://.../mobile-banner.jpg" value={form.mobileImage} onChange={e=>setForm({...form,mobileImage:e.target.value})}/>
+     <small className="field-help">Use a portrait or mobile-friendly image. This image will not appear on desktop when Desktop is unticked.</small>
+    </label>}
+    <label>Image click destination<input className="input" placeholder="/booking" value={form.link} onChange={e=>setForm({...form,link:e.target.value})}/></label>
+    <label>Slide order<input className="input" type="number" min="0" value={form.sortOrder} onChange={e=>setForm({...form,sortOrder:e.target.value})}/></label>
+    {(form.showDesktop&&form.desktopImage||form.showMobile&&form.mobileImage)&&<div className="banner-live-preview full">
+     {form.showDesktop&&form.desktopImage&&<div className="banner-preview-image"><b>Desktop preview</b><img src={form.desktopImage} alt="Desktop banner preview"/></div>}
+     {form.showMobile&&form.mobileImage&&<div className="banner-preview-image"><b>Mobile preview</b><img src={form.mobileImage} alt="Mobile banner preview"/></div>}
+    </div>}
+    <div className="admin-modal-actions full">
+     {editingId&&<button type="button" className="btn secondary-btn" onClick={reset}>Cancel edit</button>}
+     <button className="btn" disabled={saving}>{saving?'Saving…':editingId?'Save banner changes':'+ Add banner slide'}</button>
+    </div>
+   </form>
+  </div>
+  <div className="admin-list">{items.map(b=><div className="entity-row" key={b.id}>
+   <div className="banner-thumb">{(b.desktopImage||b.image||b.mobileImage)?<img src={b.desktopImage||b.image||b.mobileImage} alt=""/>:'✦'}</div>
+   <div className="entity-main"><b>Homepage slide #{b.sortOrder+1}</b><span>{[b.showDesktop!==false?'Desktop':'',b.showMobile!==false?'Mobile':''].filter(Boolean).join(' + ')||'No device selected'} · {b.link||'/booking'}</span></div>
+   <span className={'status-pill '+(b.active?'success':'muted-pill')}>{b.active?'Active':'Disabled'}</span>
+   <button className="text-btn" onClick={()=>edit(b)}>Edit images</button>
+   <Toggle active={b.active} onClick={async()=>{await patch('/api/admin/banners',{id:b.id,active:!b.active});load()}}/>
+  </div>)}</div>
+ </>
+}
 
 function Payments(){const [items,setItems]=useState<any[]>([]);async function load(){setItems(await api('/api/admin/bookings').catch(()=>[]))}useEffect(()=>{load()},[]);return <div className="admin-panel"><Head title="Payments" desc="Track and reconcile payment status for every booking."/><div className="table-wrap"><table className="admin-table"><thead><tr><th>Booking</th><th>Customer</th><th>Amount</th><th>Payment ID</th><th>Status</th><th>Booking</th></tr></thead><tbody>{items.map(b=><tr key={b.id}><td><b>{b.bookingNo}</b><small>{new Date(b.createdAt).toLocaleDateString('en-IN')}</small></td><td>{b.customer?.name||'Guest'}<small>{b.customer?.phone}</small></td><td><b>{money(b.total)}</b></td><td>{b.paymentId||'—'}</td><td><select className="mini-select" value={b.paymentStatus} onChange={async e=>{try{await patch('/api/admin/bookings',{id:b.id,paymentStatus:e.target.value});load()}catch(err:any){alert(err.message)}}}>{paymentStatuses.map(x=><option key={x}>{x}</option>)}</select></td><td><span className="status-pill">{b.status}</span></td></tr>)}</tbody></table></div>{!items.length&&<Empty text="No payment records yet."/>}</div>}
 
