@@ -105,7 +105,7 @@ export default async function Home(){
         <div className="container">
           <div className="beauty-section-heading"><div className="beauty-script-kicker">Popular picks</div><h2>Our Popular Services</h2></div>
           <div className="beauty-service-grid">
-            {services.map(s=>{const image=s.image||fallbackHero;return <article className="beauty-service-card" key={s.id}><Link href={'/services/'+s.slug}><img src={image} alt={s.name} loading="lazy" decoding="async"/><div className="beauty-service-body"><h3>{s.name}</h3><p>{s.description||'Professional beauty service at your doorstep.'}</p><div><b>₹{s.price.toLocaleString('en-IN')}</b><span>{s.duration ? `${s.duration} mins` : 'Duration not listed'}</span></div></div></Link><AddToCartButton service={{id:s.id,name:s.name,price:s.price,duration:s.duration,image}}/></article>})}
+             {services.map(s=>{const storedImage=s.image?.trim();const image=storedImage&&!storedImage.toLowerCase().endsWith('.svg')?storedImage:categoryFallbackImages[s.category.slug]||fallbackHero;return <article className="beauty-service-card" key={s.id}><Link href={'/services/'+s.slug}><img src={image} alt={s.name} loading="lazy" decoding="async"/><div className="beauty-service-body"><h3>{s.name}</h3><p>{s.description||'Professional beauty service at your doorstep.'}</p><div><b>₹{s.price.toLocaleString('en-IN')}</b><span>{s.duration ? `${s.duration} mins` : 'Duration not listed'}</span></div></div></Link><AddToCartButton service={{id:s.id,name:s.name,price:s.price,duration:s.duration,image}}/></article>})}
           </div>
           <div className="beauty-center"><Link href="/services" className="beauty-view-all">VIEW ALL SERVICES <span>→</span></Link></div>
         </div>
