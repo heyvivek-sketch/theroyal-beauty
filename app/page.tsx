@@ -7,9 +7,8 @@ export const dynamic = 'force-dynamic';
 
 const fallbackHero='https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?auto=format&fit=crop&w=1800&q=90';
 export default async function Home(){
-  const [cats,services,settingRows,banner]=await Promise.all([
-    db.category.findMany({where:{active:true},take:100,orderBy:{sortOrder:'asc'},include:{services:{where:{active:true},take:1,orderBy:{sortOrder:'asc'},select:{image:true}}}}),
-    db.service.findMany({where:{active:true},take:6,orderBy:{sortOrder:'asc'},include:{category:true}}),
+  const [packages,settingRows,banner]=await Promise.all([
+    db.beautyPackage.findMany({where:{active:true},take:5,orderBy:[{sortOrder:'asc'},{id:'asc'}]}),
     db.siteSetting.findMany(),
     db.banner.findMany({where:{active:true},orderBy:{sortOrder:'asc'}})
   ]);
@@ -28,33 +27,7 @@ export default async function Home(){
   }));
   const phone=settings.phone||settings.business_phone||'+91 77038 29192';
   const promo=settings.promo_text||'₹100 OFF on Any Beauty Service | Code: BEAUTY100 | Minimum Service Value: ₹1,299';
-  // Keep category artwork independent from service artwork. If old DB rows share
-  // the same category image, use a category-specific fallback instead of repeating it.
-  const categoryFallbackImages: Record<string, string> = {
-    facial: 'https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=1400&q=85',
-    waxing: 'https://images.unsplash.com/photo-1515377905703-c4788e51af15?auto=format&fit=crop&w=1400&q=85',
-    'face-wax': 'https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?auto=format&fit=crop&w=1400&q=85',
-    threading: 'https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&w=1400&q=85',
-    makeup: 'https://images.unsplash.com/photo-1512496015851-a90fb38ba796?auto=format&fit=crop&w=1400&q=85',
-    'mani-pedi': 'https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=1400&q=85',
-    pedicure: 'https://images.unsplash.com/photo-1519014816548-bf5fe059798b?auto=format&fit=crop&w=1400&q=85',
-    manicure: 'https://images.unsplash.com/photo-1610992015732-2449b76344bc?auto=format&fit=crop&w=1400&q=85',
-    raaga: 'https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=1400&q=85',
-    bleach: 'https://images.unsplash.com/photo-1516975080664-ed2fc6a32937?auto=format&fit=crop&w=1400&q=85',
-    massage: 'https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=1400&q=85',
-    polishing: 'https://images.unsplash.com/photo-1519415510236-718bdfcd89c8?auto=format&fit=crop&w=1400&q=85',
-    'honey-wax': 'https://images.unsplash.com/photo-1515377905703-c4788e51af15?auto=format&fit=crop&w=1400&q=85',
-    'rica-wax': 'https://images.unsplash.com/photo-1515377905703-c4788e51af15?auto=format&fit=crop&w=1400&q=85',
-  };
-  const usedCategoryImages = new Set<string>();
-  const categories = cats.slice(0, 6).map(c => {
-    const storedImage = c.image?.trim();
-    const image = storedImage && !usedCategoryImages.has(storedImage)
-      ? storedImage
-      : categoryFallbackImages[c.slug] || fallbackHero;
-    usedCategoryImages.add(image);
-    return { name: c.name, slug: c.slug, image, href: '/services?category=' + c.slug };
-  });
+  const packageFallback='https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=1200&q=85';
 
   return (
     <main className="beauty-home">
@@ -64,12 +37,23 @@ export default async function Home(){
 
       <section className="beauty-section beauty-categories">
         <div className="container">
-          <div className="beauty-section-heading"><div className="beauty-script-kicker">Our services</div><h2>Beauty Services At Home</h2></div>
-          <div className="beauty-category-list">
-            {categories.map(c=><Link className="beauty-category-card" href={c.href} key={c.slug}><img src={c.image} alt={c.name} loading="lazy" decoding="async"/><div className="beauty-category-overlay"/><h3>{c.name}</h3></Link>)}
+          <div className="beauty-section-heading"><div className="beauty-script-kicker">Exclusive royal offers</div><h2>Our Beauty Packages</h2><p>Premium beauty combinations at special prices, delivered to your home.</p></div>
+          <div className="royal-package-grid">
+            {packages.map(p=><article className="royal-package-card" key={p.id}>
+              <div className="royal-package-image"><img src={p.image||packageFallback} alt={p.name} loading="lazy" decoding="async"/><span>{p.packageType}</span></div>
+              <div className="royal-package-content">
+                <div className="eyebrow">{p.tagline||'A royal beauty experience'}</div>
+                <h2>{p.name}</h2><p>{p.description}</p>
+                <ul>{p.includes.slice(0,5).map((item,i)=><li key={i}>{item}</li>)}</ul>
+                {p.includes.length>5&&<p className="royal-package-more">+ {p.includes.length-5} more services included</p>}
+                {p.freebie&&<div className="royal-package-freebie">🎁 {p.freebie}</div>}
+                <div className="royal-package-pricing"><span>Actual value <s>₹{p.actualValue.toLocaleString('en-IN')}</s></span><strong>₹{p.price.toLocaleString('en-IN')} <small>Only</small></strong></div>
+                <Link className="btn royal-package-cta" href="/packages">View package details <span>→</span></Link>
+              </div>
+            </article>)}
           </div>
-          <Link href="/services" className="beauty-view-all">VIEW ALL SERVICES <span>→</span></Link>
-          <Link href="/packages" className="beauty-view-all">EXPLORE BEAUTY PACKAGES <span>→</span></Link>
+          <div className="beauty-center"><Link href="/packages" className="beauty-view-all">VIEW ALL PACKAGES <span>→</span></Link></div>
+          <div className="beauty-center"><Link href="/services" className="beauty-view-all">SEE ALL SERVICES <span>→</span></Link></div>
         </div>
       </section>
 
@@ -102,15 +86,7 @@ export default async function Home(){
         </div>
       </section>
 
-      <section className="beauty-services">
-        <div className="container">
-          <div className="beauty-section-heading"><div className="beauty-script-kicker">Popular picks</div><h2>Our Popular Services</h2></div>
-          <div className="beauty-service-grid">
-             {services.map(s=>{const storedImage=s.image?.trim();const image=storedImage&&!storedImage.toLowerCase().endsWith('.svg')?storedImage:categoryFallbackImages[s.category.slug]||fallbackHero;return <article className="beauty-service-card" key={s.id}><Link href={'/services/'+s.slug}><img src={image} alt={s.name} loading="lazy" decoding="async"/><div className="beauty-service-body"><h3>{s.name}</h3><p>{s.description||'Professional beauty service at your doorstep.'}</p><div><b>₹{s.price.toLocaleString('en-IN')}</b><span>{s.duration ? `${s.duration} mins` : 'Duration not listed'}</span></div></div></Link><AddToCartButton service={{id:s.id,name:s.name,price:s.price,duration:s.duration,image}}/></article>})}
-          </div>
-          <div className="beauty-center"><Link href="/services" className="beauty-view-all">VIEW ALL SERVICES <span>→</span></Link></div>
-        </div>
-      </section>
+
 
       <section className="beauty-trust"><div className="container beauty-trust-grid">
         <div className="beauty-trust-stat"><div className="beauty-trust-number">{settings.review_count||'1,300+'}</div><div>Customer Reviews</div></div>
