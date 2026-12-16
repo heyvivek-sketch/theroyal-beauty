@@ -68,7 +68,7 @@ export default function BeautyHeroSlider({ slides = [] }: { slides?: Slide[] }) 
           <Link href={slide.link || '/booking'} className="beauty-hero-image-only-link" tabIndex={index === active ? 0 : -1} aria-label="View beauty services">
             <picture>
               <source media="(max-width: 700px)" srcSet={slide.mobileImage || slide.image} />
-              <img src={slide.desktopImage || slide.image} alt="The Royal Beauty at-home beauty services" />
+              <img src={slide.desktopImage || slide.image} alt="The Royal Beauty at-home beauty services" fetchPriority={index === 0 ? 'high' : 'auto'} loading={index === 0 ? 'eager' : 'lazy'} decoding="async" />
             </picture>
           </Link>
         </div>
