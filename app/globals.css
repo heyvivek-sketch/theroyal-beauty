@@ -2297,3 +2297,24 @@ body{background:#fbf8f1;color:var(--ink)}
   .beauty-home .beauty-services .container { max-width: 1420px; }
   .beauty-service-grid { gap: 30px; }
 }
+
+
+/* Device-targeted hero slides: only render on the screens selected in admin. */
+@media (min-width: 701px) {
+  .beauty-hero-slide.no-desktop { display: none !important; }
+}
+@media (max-width: 700px) {
+  .beauty-hero-slide.no-mobile { display: none !important; }
+}
+.beauty-hero-image-only .beauty-hero-image-only-link picture {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.beauty-hero-image-only .beauty-hero-image-only-link picture img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
