@@ -2318,3 +2318,28 @@ body{background:#fbf8f1;color:var(--ink)}
   object-fit: cover;
   object-position: center;
 }
+
+
+/* Royal Beauty packages */
+.royal-packages{background:linear-gradient(180deg,#fffaf8 0%,#f8f2ed 100%);min-height:70vh}
+.royal-packages-title{font-family:Georgia,serif;font-size:clamp(2.2rem,5vw,3.5rem);color:#2b1d20;margin:.35rem 0}
+.royal-packages-intro{color:#786e6d;font-size:1.05rem;margin:0 0 2rem}
+.royal-package-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;align-items:start}
+.royal-package-card{overflow:hidden;border:1px solid #eadedb;border-radius:22px;background:#fffdfa;box-shadow:0 12px 36px rgba(73,43,48,.07)}
+.royal-package-image{height:210px;position:relative;overflow:hidden;background:#f3e7e6}
+.royal-package-image img{width:100%;height:100%;object-fit:cover;display:block}
+.royal-package-image>span{position:absolute;left:16px;top:16px;padding:8px 13px;border-radius:99px;background:#fff7f3;color:#9e6476;font-weight:800;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase}
+.royal-package-content{padding:22px}
+.royal-package-content .eyebrow{font-size:.72rem;letter-spacing:.12em;color:#b77d8d;font-weight:800}
+.royal-package-content h2{font:700 1.55rem Georgia,serif;color:#302126;margin:8px 0}
+.royal-package-content>p{color:#7c7371;margin:0 0 16px}
+.royal-package-content ul{list-style:none;padding:0;margin:0;display:grid;gap:9px}
+.royal-package-content li{color:#51484a;line-height:1.45}
+.royal-package-content li:before{content:'✓';color:#ad7185;font-weight:900;margin-right:10px}
+.royal-package-freebie{margin-top:16px;padding:12px 14px;border-radius:12px;background:#fff3e7;color:#895e3e;font-weight:700}
+.royal-package-pricing{display:flex;justify-content:space-between;align-items:center;gap:12px;border-top:1px solid #eee3e0;margin-top:18px;padding-top:16px}
+.royal-package-pricing>span{color:#8c8180;font-size:.9rem}
+.royal-package-pricing strong{font-size:1.65rem;color:#a9657b;white-space:nowrap}
+.royal-package-pricing small{font-size:.72rem;text-transform:uppercase;letter-spacing:.1em}
+.royal-package-cta{width:100%;display:flex;justify-content:center;gap:12px;margin-top:18px}
+@media(max-width:700px){.royal-package-grid{grid-template-columns:1fr;gap:18px}.royal-package-image{height:185px}.royal-package-content{padding:18px}.royal-package-content h2{font-size:1.35rem}}
