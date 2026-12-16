@@ -142,7 +142,6 @@ function Packages(){
   <label>Package type<input className="input" required value={value.packageType||''} onChange={e=>set({...value,packageType:e.target.value})} placeholder="Bridal / Premium / Glow"/></label>
   <label>Tagline<input className="input" value={value.tagline||''} onChange={e=>set({...value,tagline:e.target.value})} placeholder="Bridal Luxury • Head to Toe Care"/></label>
   <label>Actual value (₹)<input className="input" type="number" min="0" required value={value.actualValue??''} onChange={e=>set({...value,actualValue:e.target.value})}/></label>
-  <label>Estimated duration<input className="input" value={value.duration||''} onChange={e=>set({...value,duration:e.target.value})} placeholder="2 hrs 30 mins"/></label>
   <label>Special price (₹)<input className="input" type="number" min="0" required value={value.price??''} onChange={e=>set({...value,price:e.target.value})}/></label>
   <label className="full">Short description<textarea className="input textarea" rows={2} value={value.description||''} onChange={e=>set({...value,description:e.target.value})}/></label>
   <label className="full">Package includes <span className="optional">(one service per line)</span><textarea className="input textarea" rows={7} required value={Array.isArray(value.includes)?value.includes.join('\n'):value.includes||''} onChange={e=>set({...value,includes:e.target.value})}/></label>

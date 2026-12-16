@@ -18,7 +18,7 @@ export async function POST(req: Request) {
   const item = await db.beautyPackage.create({ data: {
     name, slug, packageType, tagline: String(d.tagline || ""), description: String(d.description || ""),
     includes: Array.isArray(d.includes) ? d.includes.map((x: unknown) => String(x).trim()).filter(Boolean) : String(d.includes || "").split("\n").map((x: string) => x.trim()).filter(Boolean),
-    freebie: String(d.freebie || "").trim() || null, actualValue, price, duration: String(d.duration || "").trim() || null, image: String(d.image || "").trim() || null,
+    freebie: String(d.freebie || "").trim() || null, actualValue, price, image: String(d.image || "").trim() || null,
     sortOrder: Number(d.sortOrder || 0),
   }});
   return NextResponse.json(item, { status: 201 });
@@ -27,7 +27,7 @@ export async function PATCH(req: Request) {
   if (!await isAdmin()) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   const d = await req.json();
   const data: any = {};
-  for (const key of ["name","slug","packageType","tagline","description","image","freebie","duration"] as const)
+  for (const key of ["name","slug","packageType","tagline","description","image","freebie"] as const)
     if (key in d) data[key] = key === "slug" ? String(d[key]).trim().toLowerCase() : (d[key] == null ? null : String(d[key]).trim());
   if ("includes" in d) data.includes = Array.isArray(d.includes) ? d.includes.map((x: unknown) => String(x).trim()).filter(Boolean) : String(d.includes || "").split("\n").map((x: string) => x.trim()).filter(Boolean);
   for (const key of ["actualValue","price","sortOrder"] as const) if (key in d) data[key] = Number(d[key]);

@@ -2422,3 +2422,6 @@ body{background:#fbf8f1;color:var(--ink)}
 }
 @media(min-width:701px) and (max-width:950px){.royal-package-top{grid-template-columns:150px minmax(0,1fr)}.royal-package-image{height:155px}}
 @media(prefers-reduced-motion:reduce){.royal-package-card{transition:none}}
+
+/* Package duration metadata */
+.royal-package-duration{display:inline-flex;align-items:center;gap:7px;margin-top:12px;padding:7px 11px;border-radius:999px;background:#f8eff0;color:#986477;font-size:.84rem;font-weight:700}

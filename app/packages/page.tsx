@@ -31,7 +31,6 @@ export default async function PackagesPage() {
               <div className="eyebrow">{p.tagline || "A royal beauty experience"}</div>
               <h2>{p.name}</h2>
               <p>{p.description}</p>
-              {p.duration && <div className="royal-package-duration">⏱ Estimated time: {p.duration}</div>}
               <div className="royal-package-pricing"><span>Actual value <s>{money(p.actualValue)}</s></span><strong>{money(p.price)} <small>Only</small></strong></div>
               <a className="btn royal-package-cta" href={bookingUrl} target={whatsapp ? "_blank" : undefined} rel={whatsapp ? "noopener noreferrer" : undefined}>Book this package <span>→</span></a>
             </div>
