@@ -6,6 +6,10 @@ import { useEffect, useState } from 'react';
 type Slide = {
   id: string | number;
   image: string;
+  desktopImage?: string | null;
+  mobileImage?: string | null;
+  showDesktop?: boolean;
+  showMobile?: boolean;
   link?: string | null;
 };
 
@@ -48,9 +52,12 @@ export default function BeautyHeroSlider({ slides = [] }: { slides?: Slide[] }) 
       aria-label="Featured beauty images"
     >
       {items.map((slide, index) => (
-        <div key={slide.id} className={'beauty-hero-slide' + (index === active ? ' is-active' : '')} aria-hidden={index !== active}>
+        <div key={slide.id} className={'beauty-hero-slide' + (index === active ? ' is-active' : '') + (slide.showDesktop === false ? ' no-desktop' : '') + (slide.showMobile === false ? ' no-mobile' : '')} aria-hidden={index !== active}>
           <Link href={slide.link || '/booking'} className="beauty-hero-image-only-link" tabIndex={index === active ? 0 : -1} aria-label="View beauty services">
-            <img src={slide.image} alt="The Royal Beauty at-home beauty services" />
+            <picture>
+              <source media="(max-width: 700px)" srcSet={slide.mobileImage || slide.image} />
+              <img src={slide.desktopImage || slide.image} alt="The Royal Beauty at-home beauty services" />
+            </picture>
           </Link>
         </div>
       ))}
