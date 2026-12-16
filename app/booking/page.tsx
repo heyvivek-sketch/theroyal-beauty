@@ -82,7 +82,7 @@ export default function Booking(){
                 {group.items.map(s=><div className="service-card-wrap" key={s.id}>
                   <div className={'service-card '+(form.serviceIds.includes(s.id)?'selected':'')} onClick={()=>toggle(s.id)}>
                     <span className="service-check">{form.serviceIds.includes(s.id)?<CheckIcon/>:null}</span>
-                    <div className="booking-service-image"><img src={getServicePhoto(s)} alt={s.name} loading="lazy" decoding="async" /></div>
+                    <div className="booking-service-image"><img src={getServicePhoto(s)} alt={s.name} loading="lazy" decoding="async" onError={e => { const fallback = servicePhotoFallback[s.category?.slug] || servicePhotoFallback.facial; if (e.currentTarget.src !== fallback) e.currentTarget.src = fallback; else e.currentTarget.style.visibility = 'hidden'; }} /></div>
                     <div className="service-copy"><h3>{s.name}</h3>{s.description&&<p>{s.description}</p>}</div>
                     <div className="service-bottom"><strong>₹{s.price.toLocaleString('en-IN')}</strong><span>{s.duration ? `${s.duration} min` : 'Duration not listed'}{s.steps ? ` · ${s.steps} steps` : ""}</span></div>
                     <button type="button" className={'service-add-cart '+(items.some(i=>i.id===s.id)?'in-cart':'')} onClick={(e)=>{e.stopPropagation();addServiceToCart(s)}}>
