@@ -6,8 +6,14 @@ export const dynamic = 'force-dynamic';
 
 const fallbackHero='https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?auto=format&fit=crop&w=1800&q=90';
 export default async function Home(){
-  const [packages,settingRows,banner]=await Promise.all([
+  const [packages,categories,settingRows,banner]=await Promise.all([
     db.beautyPackage.findMany({where:{active:true},take:5,orderBy:[{sortOrder:'asc'},{id:'asc'}]}),
+    db.category.findMany({
+      where:{active:true,services:{some:{active:true}}},
+      take:4,
+      orderBy:{sortOrder:'asc'},
+      include:{services:{where:{active:true},take:1,select:{image:true}}}
+    }),
     db.siteSetting.findMany(),
     db.banner.findMany({where:{active:true},orderBy:{sortOrder:'asc'}})
   ]);
@@ -54,7 +60,26 @@ export default async function Home(){
             </article>)}
           </div>
           <div className="beauty-center"><Link href="/packages" className="beauty-view-all">VIEW ALL PACKAGES <span>→</span></Link></div>
-          <div className="beauty-center"><Link href="/services" className="beauty-view-all">SEE ALL SERVICES <span>→</span></Link></div>
+
+          <div className="home-service-categories">
+            <div className="beauty-section-heading home-service-heading">
+              <div className="beauty-script-kicker">Explore our services</div>
+              <h2>Popular Categories</h2>
+            </div>
+            <div className="home-service-grid">
+              {categories.map(category=>{
+                const image=category.image?.trim()||category.services[0]?.image||packageFallback;
+                return <Link className="home-service-tile" href={'/services?category='+category.slug} key={category.id}>
+                  <img src={image} alt={category.name} loading="lazy" decoding="async"/>
+                  <span className="home-service-shade"/>
+                  <span className="home-service-name">{category.name}</span>
+                  <span className="home-service-action">Explore <b>→</b></span>
+                </Link>;
+              })}
+            </div>
+          </div>
+
+          <div className="beauty-center home-all-services"><Link href="/services" className="beauty-view-all">SEE ALL SERVICES <span>→</span></Link></div>
         </div>
       </section>
 
