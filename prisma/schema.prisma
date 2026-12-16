@@ -224,10 +224,14 @@ model Banner {
   id        Int     @id @default(autoincrement())
   title     String
   subtitle  String?
-  image     String?
-  link      String?
-  active    Boolean @default(true)
-  sortOrder Int     @default(0)
+  image        String?
+  desktopImage String?
+  mobileImage  String?
+  showDesktop  Boolean @default(true)
+  showMobile   Boolean @default(true)
+  link         String?
+  active       Boolean @default(true)
+  sortOrder    Int     @default(0)
 }
 
 enum BookingStatus {
