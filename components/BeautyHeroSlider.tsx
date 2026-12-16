@@ -78,7 +78,7 @@ export default function BeautyHeroSlider({ slides = [] }: { slides?: Slide[] }) 
           <button type="button" className="beauty-hero-arrow beauty-hero-prev" onClick={prev} aria-label="Previous slide">‹</button>
           <button type="button" className="beauty-hero-arrow beauty-hero-next" onClick={next} aria-label="Next slide">›</button>
           <div className="beauty-hero-dots" role="tablist" aria-label="Hero slides">
-            {items.map((slide, index) => (
+            {visibleItems.map((slide, index) => (
               <button key={slide.id} type="button" className={'beauty-hero-dot' + (index === active ? ' is-active' : '')} onClick={() => goTo(index)} aria-label={'Go to slide ' + (index + 1)} aria-selected={index === active} role="tab" />
             ))}
           </div>
