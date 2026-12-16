@@ -1908,3 +1908,33 @@ body{background:#fbf8f1;color:var(--ink)}
  .beauty-hero-slider .beauty-hero-copy h1{font-size:32px}
  .beauty-hero-slider .beauty-hero-slide .beauty-hero-content{padding-left:16px;padding-right:16px}
 }
+
+
+/* Compact service product cards — mobile-first */
+@media(max-width:700px){
+ .beauty-service-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+ .beauty-service-card{border-radius:15px!important;box-shadow:0 5px 18px rgba(40,20,28,.045)}
+ .beauty-service-card img{height:118px!important;object-fit:cover}
+ .beauty-service-body{padding:11px!important}
+ .beauty-service-body h3{font-size:15px!important;line-height:1.25;margin:0 0 5px!important}
+ .beauty-service-body p{font-size:11px!important;line-height:1.4;min-height:0;margin:0 0 9px!important;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+ .beauty-service-body div{margin-top:8px!important;gap:5px;align-items:baseline}
+ .beauty-service-body b{font-size:15px!important}
+ .beauty-service-body span{font-size:10px!important}
+ .beauty-service-card .add-cart-btn{margin:0 10px 10px!important;width:calc(100% - 20px)!important;min-height:36px;padding:7px 5px;font-size:11px;gap:6px}
+ .beauty-service-card .add-cart-btn svg{width:16px;height:16px}
+ .grid2>.card .card-img{height:220px!important;max-height:220px;overflow:hidden;border-radius:14px}
+ .grid2>.card{padding:16px!important;border-radius:18px}
+ .grid2>.card h1{font-size:27px!important;line-height:1.15;margin:10px 0}
+ .grid2>.card .detail-actions{gap:9px}
+ .grid2>.card .detail-actions .add-cart-btn,.grid2>.card .detail-actions .btn{min-height:43px;font-size:13px;padding:10px 12px}
+}
+@media(max-width:370px){
+ .beauty-service-grid{gap:9px}
+ .beauty-service-card img{height:102px!important}
+ .beauty-service-body{padding:9px!important}
+ .beauty-service-body h3{font-size:14px!important}
+ .beauty-service-body b{font-size:14px!important}
+ .beauty-service-card .add-cart-btn{margin:0 8px 8px!important;width:calc(100% - 16px)!important;font-size:10px}
+}
+@media(min-width:701px) and (max-width:1000px){.beauty-service-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.beauty-service-card img{height:165px}.beauty-service-body{padding:14px}}

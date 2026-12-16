@@ -69,3 +69,19 @@
 }
 @media(max-width:360px){.serviceTop{grid-template-columns:94px minmax(0,1fr);gap:10px}.serviceImage{width:94px;height:100px}.serviceName h2{font-size:15px}.serviceMeta{gap:6px}.serviceMeta strong{font-size:15px}.duration{font-size:11px}}
 @media(prefers-reduced-motion:reduce){.serviceCard,.serviceImage img,.categoryTile img,.categoryAction b{animation:none!important;transition:none!important}}
+
+
+/* Extra compact product proportions for service catalogue cards */
+@media(max-width:600px){
+ .serviceList{gap:12px}
+ .serviceCard{padding:11px;border-radius:14px}
+ .serviceTop{grid-template-columns:88px minmax(0,1fr);gap:10px}
+ .serviceImage{width:88px;height:88px;border-radius:9px}
+ .serviceName h2{font-size:15px;margin-bottom:6px}
+ .serviceMeta{gap:6px 10px;margin-bottom:7px}
+ .serviceMeta strong{font-size:15px}
+ .duration{font-size:10px}
+ .serviceMain :global(.add-cart-btn){min-height:35px;font-size:11px;padding:0 7px}
+ .serviceDescription{margin-top:10px;font-size:12px}
+ .serviceFooter{margin-top:10px;padding-top:9px}
+}
