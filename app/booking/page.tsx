@@ -8,6 +8,30 @@ function CheckIcon(){return <svg viewBox="0 0 24 24" aria-hidden="true"><path d=
 function CalendarIcon(){return <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3v3M17 3v3M4 9h16M5 5h14a1 1 0 0 1 1 1v13H4V6a1 1 0 0 1 1-1Z"/><path d="M8 13h3M8 17h3M14 13h2"/></svg>}
 function ClockIcon(){return <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg>}
 function TagIcon(){return <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 5 9-1 7 7-8 8-7-7V5Z"/><circle cx="8.5" cy="8.5" r="1"/></svg>}
+const servicePhotoFallback: Record<string, string> = {
+  facial: 'https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=900&q=78',
+  waxing: 'https://images.unsplash.com/photo-1515377905703-c4788e51af15?auto=format&fit=crop&w=900&q=78',
+  'face-wax': 'https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?auto=format&fit=crop&w=900&q=78',
+  threading: 'https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&w=900&q=78',
+  'honey-wax': 'https://images.unsplash.com/photo-1515377905703-c4788e51af15?auto=format&fit=crop&w=900&q=78',
+  'rica-wax': 'https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=900&q=78',
+  'mani-pedi': 'https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=900&q=78',
+  pedicure: 'https://images.unsplash.com/photo-1519014816548-bf5fe059798b?auto=format&fit=crop&w=900&q=78',
+  manicure: 'https://images.unsplash.com/photo-1610992015732-2449b76344bc?auto=format&fit=crop&w=900&q=78',
+  raaga: 'https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=900&q=78',
+  bleach: 'https://images.unsplash.com/photo-1516975080664-ed2fc6a32937?auto=format&fit=crop&w=900&q=78',
+  massage: 'https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=900&q=78',
+  polishing: 'https://images.unsplash.com/photo-1519415510236-718bdfcd89c8?auto=format&fit=crop&w=900&q=78',
+};
+function getServicePhoto(service: any) {
+  const image = typeof service.image === 'string' ? service.image.trim() : '';
+  // The bundled SVGs are decorative placeholders, not the photos entered in admin.
+  if (!image || image.toLowerCase().endsWith('.svg')) {
+    return servicePhotoFallback[service.category?.slug] || servicePhotoFallback.facial;
+  }
+  return image;
+}
+
 
 export default function Booking(){
   const {add,items}=useCart();
@@ -58,7 +82,7 @@ export default function Booking(){
                 {group.items.map(s=><div className="service-card-wrap" key={s.id}>
                   <div className={'service-card '+(form.serviceIds.includes(s.id)?'selected':'')} onClick={()=>toggle(s.id)}>
                     <span className="service-check">{form.serviceIds.includes(s.id)?<CheckIcon/>:null}</span>
-                    {s.image&&<div className="booking-service-image"><img src={s.image} alt="" loading="lazy"/></div>}
+                    <div className="booking-service-image"><img src={getServicePhoto(s)} alt={s.name} loading="lazy" decoding="async" /></div>
                     <div className="service-copy"><h3>{s.name}</h3>{s.description&&<p>{s.description}</p>}</div>
                     <div className="service-bottom"><strong>₹{s.price.toLocaleString('en-IN')}</strong><span>{s.duration ? `${s.duration} min` : 'Duration not listed'}{s.steps ? ` · ${s.steps} steps` : ""}</span></div>
                     <button type="button" className={'service-add-cart '+(items.some(i=>i.id===s.id)?'in-cart':'')} onClick={(e)=>{e.stopPropagation();addServiceToCart(s)}}>
