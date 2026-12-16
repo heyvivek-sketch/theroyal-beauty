@@ -26,6 +26,7 @@ export default function SiteHeader({settings}:{settings?:Settings}){
     <nav className="royal-desktop-nav" aria-label="Main navigation">
      <Link className={pathname==='/'?'active':''} href="/">Home</Link>
      <Link className={pathname.startsWith('/services')?'active':''} href="/services">Services</Link>
+     <Link className={pathname.startsWith('/packages')?'active':''} href="/packages">Packages</Link>
      <Link href="/contact">Contact Us</Link>
      <Link className={pathname.startsWith('/customer')?'active':''} href="/customer">My Bookings</Link>
     </nav>
@@ -48,6 +49,7 @@ export default function SiteHeader({settings}:{settings?:Settings}){
     <nav className="site-menu-links">
      <Link href="/" onClick={close}>Home <span>→</span></Link>
      <Link href="/services" onClick={close}>Services <span>→</span></Link>
+     <Link href="/packages" onClick={close}>Beauty Packages <span>→</span></Link>
      <Link href="/contact" onClick={close}>Contact Us <span>→</span></Link>
      <Link href="/cart" onClick={close}>My Cart {count>0&&<small>({count})</small>} <span>→</span></Link>
      <Link href="/booking" onClick={close}>Book a service <span>→</span></Link>
