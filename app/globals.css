@@ -1938,3 +1938,24 @@ body{background:#fbf8f1;color:var(--ink)}
  .beauty-service-card .add-cart-btn{margin:0 8px 8px!important;width:calc(100% - 16px)!important;font-size:10px}
 }
 @media(min-width:701px) and (max-width:1000px){.beauty-service-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.beauty-service-card img{height:165px}.beauty-service-body{padding:14px}}
+
+
+/* MOBILE HOW-IT-WORKS: keep the compact horizontal card layout */
+@media (max-width: 700px) {
+  .beauty-home .beauty-how { padding: 42px 0 48px !important; background: #faf5f1 !important; }
+  .beauty-home .beauty-how .beauty-how-grid { display:grid !important; grid-template-columns:1fr !important; gap:12px !important; }
+  .beauty-home .beauty-how .beauty-how-card { display:flex !important; flex-direction:row !important; align-items:center !important; justify-content:flex-start !important; gap:16px !important; width:100% !important; min-height:104px !important; padding:16px 18px !important; margin:0 !important; text-align:left !important; border:1px solid #e7dadd !important; border-radius:20px !important; background:#fffdfb !important; box-shadow:0 6px 20px rgba(50,24,33,.045) !important; }
+  .beauty-home .beauty-how .beauty-how-icon { display:grid !important; place-items:center !important; flex:0 0 58px !important; width:58px !important; height:58px !important; min-width:58px !important; max-width:58px !important; margin:0 !important; padding:0 !important; border-radius:50% !important; background:#fff !important; border:1px solid #eadfe3 !important; color:#ad7182 !important; }
+  .beauty-home .beauty-how .beauty-how-icon svg { display:block !important; width:27px !important; height:27px !important; max-width:27px !important; max-height:27px !important; }
+  .beauty-home .beauty-how .beauty-how-icon img, .beauty-home .beauty-how .beauty-how-icon picture { display:none !important; }
+  .beauty-home .beauty-how .beauty-how-content { flex:1 1 auto !important; min-width:0 !important; width:auto !important; text-align:left !important; }
+  .beauty-home .beauty-how .beauty-how-card h3 { margin:0 0 5px !important; font-size:16px !important; line-height:1.3 !important; color:#292126 !important; }
+  .beauty-home .beauty-how .beauty-how-card p { margin:0 !important; font-size:12px !important; line-height:1.5 !important; color:#81767b !important; }
+}
+@media (max-width:380px) {
+  .beauty-home .beauty-how .beauty-how-card { min-height:92px !important; padding:13px !important; gap:12px !important; }
+  .beauty-home .beauty-how .beauty-how-icon { flex-basis:50px !important; width:50px !important; height:50px !important; min-width:50px !important; max-width:50px !important; }
+  .beauty-home .beauty-how .beauty-how-icon svg { width:24px !important; height:24px !important; max-width:24px !important; max-height:24px !important; }
+  .beauty-home .beauty-how .beauty-how-card h3 { font-size:14px !important; }
+  .beauty-home .beauty-how .beauty-how-card p { font-size:11px !important; }
+}
