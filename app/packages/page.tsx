@@ -1,5 +1,8 @@
 import Link from "next/link";
 import { db } from "@/lib/db";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = { title: "Beauty Packages in Delhi-NCR", description: "Explore exclusive bridal, premium and glow beauty packages by The Royal Beauty. Professional salon care delivered to your home." };
 
 export const dynamic = "force-dynamic";
 const fallback = "https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=1200&q=85";
