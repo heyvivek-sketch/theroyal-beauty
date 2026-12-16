@@ -31,16 +31,13 @@ export default async function PackagesPage() {
               <div className="eyebrow">{p.tagline || "A royal beauty experience"}</div>
               <h2>{p.name}</h2>
               <p>{p.description}</p>
-              <div className="royal-package-price-mobile">
-                <strong>{money(p.price)}</strong><span>Actual value <s>{money(p.actualValue)}</s></span>
-              </div>
+              <div className="royal-package-pricing"><span>Actual value <s>{money(p.actualValue)}</s></span><strong>{money(p.price)} <small>Only</small></strong></div>
               <a className="btn royal-package-cta" href={bookingUrl} target={whatsapp ? "_blank" : undefined} rel={whatsapp ? "noopener noreferrer" : undefined}>Book this package <span>→</span></a>
             </div>
           </div>
           <div className="royal-package-content">
             <ul>{p.includes.map((item,i)=><li key={i}>{item}</li>)}</ul>
             {p.freebie && <div className="royal-package-freebie">🎁 {p.freebie}</div>}
-            <div className="royal-package-pricing"><span>Actual value <s>{money(p.actualValue)}</s></span><strong>{money(p.price)} <small>Only</small></strong></div>
           </div>
         </article>;
       })}
