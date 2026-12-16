@@ -1,7 +1,6 @@
 import Link from 'next/link';
 import { db } from '@/lib/db';
 import BeautyHeroSlider from '@/components/BeautyHeroSlider';
-import AddToCartButton from '@/components/AddToCartButton';
 
 export const dynamic = 'force-dynamic';
 
