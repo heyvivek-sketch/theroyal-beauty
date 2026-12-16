@@ -60,6 +60,7 @@ model BeautyPackage {
   freebie     String?
   actualValue Int
   price       Int
+  duration    String?
   image       String?
   active      Boolean  @default(true)
   sortOrder   Int      @default(0)
