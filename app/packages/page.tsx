@@ -25,14 +25,22 @@ export default async function PackagesPage() {
         const message = encodeURIComponent("Hello " + brand + ", I would like to book the " + p.name + " for " + money(p.price) + ".");
         const bookingUrl = whatsapp ? whatsapp + (whatsapp.includes("?") ? "&" : "?") + "text=" + message : "/contact";
         return <article className="royal-package-card" key={p.id}>
-          <div className="royal-package-image"><img src={p.image || fallback} alt={p.name} loading="lazy" decoding="async"/><span>{p.packageType}</span></div>
+          <div className="royal-package-top">
+            <div className="royal-package-image"><img src={p.image || fallback} alt={p.name} loading="lazy" decoding="async"/><span>{p.packageType}</span></div>
+            <div className="royal-package-summary">
+              <div className="eyebrow">{p.tagline || "A royal beauty experience"}</div>
+              <h2>{p.name}</h2>
+              <p>{p.description}</p>
+              <div className="royal-package-price-mobile">
+                <strong>{money(p.price)}</strong><span>Actual value <s>{money(p.actualValue)}</s></span>
+              </div>
+              <a className="btn royal-package-cta" href={bookingUrl} target={whatsapp ? "_blank" : undefined} rel={whatsapp ? "noopener noreferrer" : undefined}>Book this package <span>→</span></a>
+            </div>
+          </div>
           <div className="royal-package-content">
-            <div className="eyebrow">{p.tagline || "A royal beauty experience"}</div>
-            <h2>{p.name}</h2><p>{p.description}</p>
             <ul>{p.includes.map((item,i)=><li key={i}>{item}</li>)}</ul>
             {p.freebie && <div className="royal-package-freebie">🎁 {p.freebie}</div>}
             <div className="royal-package-pricing"><span>Actual value <s>{money(p.actualValue)}</s></span><strong>{money(p.price)} <small>Only</small></strong></div>
-            <a className="btn royal-package-cta" href={bookingUrl} target={whatsapp ? "_blank" : undefined} rel={whatsapp ? "noopener noreferrer" : undefined}>Book this package <span>→</span></a>
           </div>
         </article>;
       })}
