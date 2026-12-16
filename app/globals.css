@@ -1959,3 +1959,14 @@ body{background:#fbf8f1;color:var(--ink)}
   .beauty-home .beauty-how .beauty-how-card h3 { font-size:14px !important; }
   .beauty-home .beauty-how .beauty-how-card p { font-size:11px !important; }
 }
+
+
+/* Image-only homepage hero: no text, badges or CTA overlays. */
+.beauty-hero-image-only{min-height:clamp(360px,48vw,680px);height:clamp(360px,48vw,680px);background:#f8f3ef}
+.beauty-hero-image-only .beauty-hero-slide{inset:0}
+.beauty-hero-image-only .beauty-hero-image-only-link{position:absolute;inset:0;display:block;width:100%;height:100%;overflow:hidden}
+.beauty-hero-image-only .beauty-hero-image-only-link img{display:block;width:100%;height:100%;object-fit:cover;object-position:center;transform:scale(1.01);transition:transform 6s ease}
+.beauty-hero-image-only .beauty-hero-slide.is-active .beauty-hero-image-only-link img{transform:scale(1.045)}
+@media(min-width:701px) and (max-width:1100px){.beauty-hero-image-only{min-height:500px;height:500px}}
+@media(max-width:700px){.beauty-hero-image-only{min-height:0;height:clamp(390px,112vw,560px)}.beauty-hero-image-only .beauty-hero-arrow{top:50%}.beauty-hero-image-only .beauty-hero-dots{bottom:14px}}
+@media(prefers-reduced-motion:reduce){.beauty-hero-image-only .beauty-hero-image-only-link img{transition:none;transform:none!important}}
