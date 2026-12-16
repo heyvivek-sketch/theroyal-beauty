@@ -2382,3 +2382,43 @@ body{background:#fbf8f1;color:var(--ink)}
 @media(max-width:760px){.home-service-categories{margin-top:34px}.home-service-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.home-service-tile{min-height:155px;aspect-ratio:1.08/1;border-radius:17px}.home-service-name{left:13px;top:13px;font-size:18px}.home-service-action{left:13px;bottom:12px}}
 @media(max-width:380px){.home-service-tile{min-height:135px}.home-service-name{font-size:16px}}
 @media(prefers-reduced-motion:reduce){.home-service-tile img,.home-service-action b{transition:none}}
+
+
+/* Compact package catalogue layout inspired by the supplied reference */
+.royal-package-grid{grid-template-columns:1fr;gap:22px;max-width:1040px;margin-inline:auto}
+.royal-package-card{display:block;border-radius:20px;box-shadow:0 8px 28px rgba(55,28,37,.055);transition:box-shadow .2s ease,transform .2s ease}
+.royal-package-card:hover{transform:translateY(-2px);box-shadow:0 15px 36px rgba(55,28,37,.09)}
+.royal-package-top{display:grid;grid-template-columns:180px minmax(0,1fr);gap:22px;padding:20px 20px 0}
+.royal-package-image{height:170px;border-radius:14px}
+.royal-package-image>span{left:10px;top:10px;padding:7px 10px;font-size:10px}
+.royal-package-summary{min-width:0;display:flex;flex-direction:column;align-items:flex-start}
+.royal-package-summary .eyebrow{font-size:11px;line-height:1.4}
+.royal-package-summary h2{font-size:clamp(1.25rem,2.4vw,1.7rem);margin:6px 0}
+.royal-package-summary>p{font-size:14px;line-height:1.5;margin:0 0 10px}
+.royal-package-summary .royal-package-pricing{width:100%;margin-top:auto;padding-top:10px;gap:10px}
+.royal-package-summary .royal-package-pricing>span{font-size:13px}
+.royal-package-summary .royal-package-pricing strong{font-size:clamp(1.35rem,2.6vw,1.8rem)}
+.royal-package-cta{max-width:360px;margin:12px 0 0;min-height:48px;border-radius:12px;font-weight:800}
+.royal-package-content{padding:16px 22px 20px}
+.royal-package-content ul{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:24px;row-gap:9px}
+.royal-package-content li{font-size:15px;line-height:1.45}
+.royal-package-freebie{font-size:15px;margin-top:16px}
+@media(max-width:700px){
+ .royal-package-grid{gap:18px}
+ .royal-package-top{grid-template-columns:112px minmax(0,1fr);gap:14px;padding:14px 14px 0}
+ .royal-package-image{height:128px;border-radius:11px}
+ .royal-package-summary .eyebrow{font-size:9px;letter-spacing:.08em}
+ .royal-package-summary h2{font-size:18px;line-height:1.2;margin:5px 0}
+ .royal-package-summary>p{font-size:12px;line-height:1.35;margin-bottom:5px}
+ .royal-package-summary .royal-package-pricing{align-items:flex-start;flex-direction:column;gap:2px;padding-top:7px}
+ .royal-package-summary .royal-package-pricing>span{font-size:11px}
+ .royal-package-summary .royal-package-pricing strong{font-size:22px}
+ .royal-package-summary .royal-package-pricing small{font-size:9px}
+ .royal-package-cta{width:100%;min-height:39px;padding:9px 10px;font-size:12px;margin-top:8px;gap:7px}
+ .royal-package-content{padding:15px 16px 17px}
+ .royal-package-content ul{grid-template-columns:1fr;gap:7px}
+ .royal-package-content li{font-size:15px;line-height:1.4}
+ .royal-package-freebie{font-size:14px;padding:11px 12px;margin-top:13px}
+}
+@media(min-width:701px) and (max-width:950px){.royal-package-top{grid-template-columns:150px minmax(0,1fr)}.royal-package-image{height:155px}}
+@media(prefers-reduced-motion:reduce){.royal-package-card{transition:none}}
