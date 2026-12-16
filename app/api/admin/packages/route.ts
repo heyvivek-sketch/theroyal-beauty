@@ -18,7 +18,7 @@ export async function POST(req: Request) {
   const item = await db.beautyPackage.create({ data: {
     name, slug, packageType, tagline: String(d.tagline || ""), description: String(d.description || ""),
     includes: Array.isArray(d.includes) ? d.includes.map((x: unknown) => String(x).trim()).filter(Boolean) : String(d.includes || "").split("\n").map((x: string) => x.trim()).filter(Boolean),
-    freebie: String(d.freebie || "").trim() || null, actualValue, price, image: String(d.image || "").trim() || null,
+    freebie: String(d.freebie || "").trim() || null, actualValue, price, duration: String(d.duration || "").trim() || null, image: String(d.image || "").trim() || null,
     sortOrder: Number(d.sortOrder || 0),
   }});
   return NextResponse.json(item, { status: 201 });
