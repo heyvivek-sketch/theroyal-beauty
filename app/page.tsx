@@ -37,17 +37,19 @@ export default async function Home(){
       <section className="beauty-section beauty-categories">
         <div className="container">
           <div className="beauty-section-heading"><div className="beauty-script-kicker">Exclusive royal offers</div><h2>Our Beauty Packages</h2><p>Premium beauty combinations at special prices, delivered to your home.</p></div>
-          <div className="royal-package-grid">
-            {packages.map(p=><article className="royal-package-card" key={p.id}>
-              <div className="royal-package-image"><img src={p.image||packageFallback} alt={p.name} loading="lazy" decoding="async"/><span>{p.packageType}</span></div>
-              <div className="royal-package-content">
+          <div className="home-package-grid">
+            {packages.map(p=><article className="home-package-card" key={p.id}>
+              <Link className="home-package-photo" href="/packages" aria-label={`Explore ${p.name}`}>
+                <img src={p.image||packageFallback} alt={p.name} loading="lazy" decoding="async"/>
+                <span>{p.packageType}</span>
+              </Link>
+              <div className="home-package-info">
                 <div className="eyebrow">{p.tagline||'A royal beauty experience'}</div>
-                <h2>{p.name}</h2><p>{p.description}</p>
-                <ul>{p.includes.slice(0,5).map((item,i)=><li key={i}>{item}</li>)}</ul>
-                {p.includes.length>5&&<p className="royal-package-more">+ {p.includes.length-5} more services included</p>}
-                {p.freebie&&<div className="royal-package-freebie">🎁 {p.freebie}</div>}
-                <div className="royal-package-pricing"><span>Actual value <s>₹{p.actualValue.toLocaleString('en-IN')}</s></span><strong>₹{p.price.toLocaleString('en-IN')} <small>Only</small></strong></div>
-                <Link className="btn royal-package-cta" href="/packages">View package details <span>→</span></Link>
+                <h3>{p.name}</h3>
+                <div className="home-package-bottom">
+                  <strong>₹{p.price.toLocaleString('en-IN')}</strong>
+                  <Link href="/packages" className="home-package-link">Explore <span>→</span></Link>
+                </div>
               </div>
             </article>)}
           </div>
