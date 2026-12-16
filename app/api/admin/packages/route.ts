@@ -26,7 +26,7 @@ export async function POST(req: Request) {
 export async function PATCH(req: Request) {
   if (!await isAdmin()) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   const d = await req.json();
-  const data: Record<string, unknown> = {};
+  const data: any = {};
   for (const key of ["name","slug","packageType","tagline","description","image","freebie"] as const)
     if (key in d) data[key] = key === "slug" ? String(d[key]).trim().toLowerCase() : (d[key] == null ? null : String(d[key]).trim());
   if ("includes" in d) data.includes = Array.isArray(d.includes) ? d.includes.map((x: unknown) => String(x).trim()).filter(Boolean) : String(d.includes || "").split("\n").map((x: string) => x.trim()).filter(Boolean);
