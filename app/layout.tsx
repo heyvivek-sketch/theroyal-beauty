@@ -29,10 +29,9 @@ export async function generateMetadata(): Promise<Metadata> {
     },
     description,
     applicationName: brand,
-    // Set GOOGLE_SITE_VERIFICATION in Vercel after generating the token in Search Console.
-    verification: process.env.GOOGLE_SITE_VERIFICATION
-      ? { google: process.env.GOOGLE_SITE_VERIFICATION }
-      : undefined,
+    verification: {
+      google: 'YCCbtm4L7UZ61d2q1lDb8KlnWYaXla0GfD8xt6jhaKI',
+    },
     alternates: { canonical: '/' },
     robots: {
       index: true,
