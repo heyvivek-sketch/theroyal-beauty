@@ -5,13 +5,14 @@ import SiteFooter from '@/components/SiteFooter';
 import RoyalLoyaltyPopup from '@/components/RoyalLoyaltyPopup';
 import { CartProvider } from '@/components/CartProvider';
 import { db } from '@/lib/db';
+import { cache } from 'react';
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://theroyalbeauty.vercel.app';
 
-async function getSettings(){
-  const rows=await db.siteSetting.findMany();
-  return Object.fromEntries(rows.map(x=>[x.key,x.value]));
-}
+const getSettings = cache(async () => {
+  const rows = await db.siteSetting.findMany({ select: { key: true, value: true } });
+  return Object.fromEntries(rows.map(x => [x.key, x.value]));
+});
 
 export async function generateMetadata(): Promise<Metadata> {
   const settings=await getSettings();
