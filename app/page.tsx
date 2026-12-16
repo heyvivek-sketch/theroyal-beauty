@@ -69,6 +69,7 @@ export default async function Home(){
             {categories.map(c=><Link className="beauty-category-card" href={c.href} key={c.slug}><img src={c.image} alt={c.name} loading="lazy" decoding="async"/><div className="beauty-category-overlay"/><h3>{c.name}</h3></Link>)}
           </div>
           <Link href="/services" className="beauty-view-all">VIEW ALL SERVICES <span>→</span></Link>
+          <Link href="/packages" className="beauty-view-all">EXPLORE BEAUTY PACKAGES <span>→</span></Link>
         </div>
       </section>
 
