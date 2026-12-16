@@ -36,7 +36,7 @@ export default async function Services({searchParams}:{searchParams:Promise<{cat
             {categories.map(category=>{
               const image=category.image?.trim()||category.services[0]?.image||fallbackCategoryImages[category.slug]||fallbackCategoryImages.facial;
               return <Link className={styles.categoryTile} href={'/services?category='+category.slug} key={category.id}>
-                <img src={image} alt={category.name}/>
+                <img src={image} alt={category.name} loading="lazy" decoding="async"/>
                 <span className={styles.categoryShade}/>
                 <span className={styles.categoryTitle}>{category.name}</span>
                 <span className={styles.categoryAction}>Explore services <b>→</b></span>
@@ -73,7 +73,7 @@ export default async function Services({searchParams}:{searchParams:Promise<{cat
               return <article className={styles.serviceCard} key={s.id}>
                 <div className={styles.serviceTop}>
                   <Link href={'/services/'+s.slug} className={styles.serviceImage}>
-                    {image ? <img src={image} alt={s.name}/> : <span className={styles.imageFallback}>THE ROYAL BEAUTY</span>}
+                    {image ? <img src={image} alt={s.name} loading="lazy" decoding="async"/> : <span className={styles.imageFallback}>THE ROYAL BEAUTY</span>}
                   </Link>
                   <div className={styles.serviceMain}>
                     <div className={styles.serviceCategory}>{s.category.name}</div>
