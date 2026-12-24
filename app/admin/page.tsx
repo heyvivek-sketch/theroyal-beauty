@@ -47,7 +47,7 @@ export default function Admin(){
   <aside className={'admin-sidebar '+(mobile?'open':'')}><div className="admin-logo">
     {data?.settings?.logo_url ? <img src={data.settings.logo_url} alt={data?.settings?.business_name||'Business logo'} /> : <div className="admin-logo-wordmark">The <span>{data?.settings?.business_name||'Royal Beauty'}</span></div>}
     <div>ADMIN CONSOLE</div>
-  </div><nav>{tabs.map(x=><button key={x.name} className={tab===x.name?'admin-nav active':'admin-nav'} onClick={()=>{setTab(x.name);setMobile(false)}}><span>{x.icon}</span>{x.name}</button>)}</nav><div className="sidebar-bottom"><a href="/" target="_blank">↗ View website</a><button onClick={async()=>{await fetch('/api/auth/logout',{method:'POST'});location.reload()}}>↪ Logout</button></div></aside>
+  </div><nav>{tabs.map(x=><button key={x.name} className={tab===x.name?'admin-nav active':'admin-nav'} onClick={()=>{setTab(x.name);setMobile(false)}}><span>{x.icon}</span>{x.name}</button>)}</nav><div className="sidebar-bottom"><a href="/admin/blog">✎ Blog manager</a><a href="/" target="_blank">↗ View website</a><button onClick={async()=>{await fetch('/api/auth/logout',{method:'POST'});location.reload()}}>↪ Logout</button></div></aside>
   <div className="admin-main"><header className="admin-topbar"><button className="mobile-menu" aria-label={mobile?'Close admin menu':'Open admin menu'} onClick={()=>setMobile(!mobile)}>{mobile?'×':'☰'}</button><h1>{tab}</h1><div className="admin-top-actions"><a href="/" target="_blank" className="admin-view-btn">View website ↗</a></div></header>
   <section className="admin-content">
    {tab==='Overview'&&<Overview data={data} go={setTab}/>}
