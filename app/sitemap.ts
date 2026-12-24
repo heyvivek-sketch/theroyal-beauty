@@ -4,10 +4,9 @@ import { db } from "@/lib/db";
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://theroyalbeauty.vercel.app";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const [services, packages, posts] = await Promise.all([
+  const [services, posts] = await Promise.all([
     db.service.findMany({ where: { active: true }, select: { slug: true, updatedAt: true } }),
-    db.beautyPackage.findMany({ where: { active: true }, select: { slug: true, updatedAt: true } }),
-    db.blogPost.findMany({ where: { status: "PUBLISHED", publishedAt: { not: null } }, select: { slug: true, updatedAt: true, publishedAt: true } }),
+    db.blogPost.findMany({ where: { status: "PUBLISHED", publishedAt: { not: null, lte: new Date() } }, select: { slug: true, updatedAt: true, publishedAt: true } }),
   ]);
   const now = new Date();
   const staticPages: MetadataRoute.Sitemap = [
@@ -21,7 +20,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   return [
     ...staticPages,
     ...services.map(x => ({ url: SITE_URL + "/services/" + x.slug, lastModified: x.updatedAt, changeFrequency: "monthly" as const, priority: 0.75 })),
-    ...packages.map(x => ({ url: SITE_URL + "/packages/" + x.slug, lastModified: x.updatedAt, changeFrequency: "monthly" as const, priority: 0.75 })),
     ...posts.map(x => ({ url: SITE_URL + "/blog/" + x.slug, lastModified: x.updatedAt, changeFrequency: "monthly" as const, priority: 0.7 })),
   ];
 }
