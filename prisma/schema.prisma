@@ -282,3 +282,21 @@ enum NotificationChannel {
   EMAIL
   IN_APP
 }
+
+
+model BlogPost {
+  id             Int      @id @default(autoincrement())
+  title          String
+  slug           String   @unique
+  excerpt        String   @default("")
+  content        String   @db.Text
+  coverImage     String?
+  seoTitle       String?
+  seoDescription String?
+  status         String   @default("DRAFT")
+  publishedAt    DateTime?
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  @@index([status, publishedAt])
+}
