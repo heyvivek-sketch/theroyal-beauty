@@ -2428,3 +2428,12 @@ body{background:#fbf8f1;color:var(--ink)}
 
 /* Package duration metadata */
 .royal-package-duration{display:inline-flex;align-items:center;gap:7px;margin-top:12px;padding:7px 11px;border-radius:999px;background:#f8eff0;color:#986477;font-size:.84rem;font-weight:700}
+
+
+/* Keep the quick-action bar on mobile only; desktop uses the header navigation. */
+@media (min-width: 701px) {
+  .beauty-footer .footer-actions { display: none !important; }
+}
+@media (max-width: 700px) {
+  .beauty-footer .footer-actions { display: grid !important; }
+}
