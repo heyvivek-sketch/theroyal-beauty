@@ -45,17 +45,16 @@ export default function SiteHeader({settings}:{settings?:Settings}){
   {open&&<>
    <button className="menu-backdrop" aria-label="Close menu" onClick={close}></button>
    <aside className="site-menu" aria-label="Main menu">
-    <div className="site-menu-top"><div><div className="menu-eyebrow">{brand.toUpperCase()}</div><h2>{settings?.hero_tagline||'Everything beauty, at home.'}</h2></div><button className="menu-close" onClick={close} aria-label="Close menu">×</button></div>
+    <div className="site-menu-top"><div><div className="menu-eyebrow">{brand.toUpperCase()}</div><h2>Beauty, at home.</h2></div><button className="menu-close" onClick={close} aria-label="Close menu">×</button></div>
     <nav className="site-menu-links">
      <Link href="/" onClick={close}>Home <span>→</span></Link>
      <Link href="/services" onClick={close}>Services <span>→</span></Link>
-     <Link href="/packages" onClick={close}>Beauty Packages <span>→</span></Link>
-     <Link href="/contact" onClick={close}>Contact Us <span>→</span></Link>
-     <Link href="/cart" onClick={close}>My Cart {count>0&&<small>({count})</small>} <span>→</span></Link>
-     <Link href="/booking" onClick={close}>Book a service <span>→</span></Link>
-     <Link href="/customer" onClick={close}>My bookings <span>→</span></Link>
+     <Link href="/packages" onClick={close}>Packages <span>→</span></Link>
+     <Link href="/contact" onClick={close}>Contact <span>→</span></Link>
+     <Link href="/cart" onClick={close}>Cart {count>0&&<small>({count})</small>} <span>→</span></Link>
+     <Link href="/booking" onClick={close}>Book service <span>→</span></Link>
+     <Link href="/customer" onClick={close}>Bookings <span>→</span></Link>
     </nav>
-    <div className="site-menu-note"><b>{city}</b><span>{settings?.short_description||'Professional beauty services delivered to your doorstep.'}</span></div>
    </aside>
   </>}
  </>;
