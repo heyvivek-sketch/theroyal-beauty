@@ -29,6 +29,7 @@ export async function generateMetadata(): Promise<Metadata> {
     },
     description,
     applicationName: brand,
+    icons: settings.logo_url ? { icon: settings.logo_url, shortcut: settings.logo_url, apple: settings.logo_url } : undefined,
     verification: {
       google: 'YCCbtm4L7UZ61d2q1lDb8KlnWYaXla0GfD8xt6jhaKI',
     },
