@@ -29,7 +29,7 @@ export async function generateMetadata(): Promise<Metadata> {
     },
     description,
     applicationName: brand,
-    icons: { icon: "/favicon.svg", shortcut: "/favicon.svg", apple: "/favicon.svg" },
+    icons: { icon: [{ url: "/favicon.png", sizes: "64x64", type: "image/png" }], shortcut: "/favicon.png", apple: "/favicon.png" },
     verification: {
       google: 'YCCbtm4L7UZ61d2q1lDb8KlnWYaXla0GfD8xt6jhaKI',
     },
